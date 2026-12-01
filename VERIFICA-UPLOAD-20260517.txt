@@ -1,0 +1,8 @@
+VERIFICA BUILD CEDIM — 17 maggio 2026
+Build CSS/JS: 20260517f
+
+Dopo upload, apri questo file sul server (opzionale):
+https://www.associazionecedim.it/VERIFICA-UPLOAD-20260517.txt
+
+Se chi-siamo.html dà 404 → mancano .htaccess o file *.html stub.
+Se il CSS è main.build-20260517d o più vecchio → ricarica main.build-20260517f.css + includes/head.php

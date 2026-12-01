@@ -1,0 +1,13 @@
+# Avvio sito senza PHP sul Mac: richiede Docker Desktop
+#   cd /Users/macbook/Desktop/CEDIM && docker compose up
+# Poi apri http://localhost:8080/
+
+services:
+  web:
+    image: php:8.3-cli
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/var/www/html
+    working_dir: /var/www/html
+    command: php -S 0.0.0.0:8080

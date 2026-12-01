@@ -1,0 +1,59 @@
+================================================================================
+  CEDIM — PACCHETTO UPLOAD COMPLETO (18 maggio 2026)
+  Se in locale è ok ma su Aruba no → caricare TUTTI i file sotto insieme.
+================================================================================
+
+CARTELLA SORGENTE (unica):
+  …/associazione cedim.it BACKUP JOOMLA/CEDIM HTML CREATO/
+
+NON caricare file da: Archive ZIP Joomla (solo riferimento)
+
+--------------------------------------------------------------------------------
+OBBLIGATORI (sempre insieme — stesso giorno / stessa build)
+
+  includes/site-config.php       → CEDIM_ASSET_BUILD=20260518d
+  includes/head.php
+  includes/header.php            → topbar + header + menu (uguali su tutte le pagine)
+  includes/helpers.php           → main.css unico + ?v=filemtime+build
+  includes/home-content.php      → home: 4 foto carousel + storia
+  includes/layout-inner.php
+  includes/footer.php
+  assets/css/main.css            → header home/interne, carousel, layout
+  assets/css/variables.css
+  assets/js/main.js              → menu mobile drawer
+
+--------------------------------------------------------------------------------
+HEADER / MENU (cosa deve succedere)
+
+  HOME mobile (come Joomla itemid-101):
+    - Barra trasparente sopra hero
+    - Solo email + hamburger (no logo in header)
+    - Numero verde sotto la barra (cedim-post-header-phone)
+    - 4 foto: scroll orizzontale
+
+  PAGINE INTERNE mobile (chi-siamo, servizi, articoli…):
+    - Barra blu-grigia fissa (logo | orario+email | hamburger)
+    - Fascia numero sotto header
+    - Menu drawer bianco “Sidebar” (stesso JS della home)
+
+  DESKTOP:
+    - Home: topbar + menu centrato su slideshow
+    - Interne: topbar scura + barra menu texture + voci allineate a destra
+
+--------------------------------------------------------------------------------
+DOPO UPLOAD
+
+  1) Elimina su server: assets/css/main.build-*.css (solo main.css + variables.css)
+  2) Cloudflare → Purge Everything
+  3) Prova incognito:
+     - https://www.associazionecedim.it/
+     - https://www.associazionecedim.it/chi-siamo.php
+  4) Verifica sorgente pagina:
+     - <link … main.css?v=…-20260518d>
+     - body class="cedim-page-home …" sulla home
+     - body class="cedim-page-inner" sulle interne
+
+--------------------------------------------------------------------------------
+NON sovrascrivere: data/messaggi.txt (messaggi form già ricevuti)
+
+================================================================================

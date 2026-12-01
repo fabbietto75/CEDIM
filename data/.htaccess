@@ -1,0 +1,6 @@
+# Dati del modulo contatti e newsletter: MAI accessibili dal web
+Require all denied
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>

@@ -1,0 +1,58 @@
+================================================================================
+  CEDIM — CHECKLIST UPLOAD SU ARUBA (aggiornato 17 maggio 2026, build 20260517f)
+================================================================================
+
+CARTELLA SORGENTE (unica da usare):
+  …/associazione cedim.it BACKUP JOOMLA/CEDIM HTML CREATO/
+
+NON usare: Desktop/CEDIM-SITO-DA-CARICARE (vecchia), Archive ZIP Joomla (solo riferimento)
+
+--------------------------------------------------------------------------------
+1) BACKUP
+   Scarica public_html attuale prima di sovrascrivere.
+
+2) CARICA IN public_html (tutto il contenuto di CEDIM HTML CREATO)
+
+   OBBLIGATORI per link .html e layout corretto:
+   - .htaccess
+   - cedim-fallback-router.php
+   - index.php
+   - contattaci.html + chi-siamo.html + funzionamento.html + domande-frequenti-f-a-q.html
+   - servizi/*.html (3 file) + servizi/*.php
+   - associazione/*.html (8 file) + associazione/*.php
+   - assets/css/main.build-20260517f.css   ← versione attuale
+   - assets/css/variables.css
+   - assets/js/main.js
+   - includes/head.php
+   - includes/site-config.php
+   - includes/header.php, footer.php, home-content.php, helpers.php
+   - assets/images/ (tutta la cartella)
+
+   Se .htaccess non compare su FTP: apri UNA VOLTA
+   https://www.associazionecedim.it/setup-aruba-htaccess.php
+   poi ELIMINA setup-aruba-htaccess.php
+
+3) NON caricare
+   - tools/, router.php, serve.sh, styles.css (vecchio)
+   - includes/cedim-base.local.php
+   - data/messaggi.txt (lascia quella già sul server se esiste)
+
+4) CARTELLA data/
+   public_html/data/ scrivibile (messaggi form contatti)
+
+5) TEST DOPO UPLOAD (tutti devono dare 200, non 404)
+   https://www.associazionecedim.it/
+   https://www.associazionecedim.it/chi-siamo.html
+   https://www.associazionecedim.it/servizi/malpratica-medica.html
+   https://www.associazionecedim.it/contattaci.html
+   https://www.associazionecedim.it/assets/css/main.build-20260517f.css
+
+   Nel sorgente pagina home deve comparire:
+   main.build-20260517f.css
+   <body class="cedim-page-home itemid-101">
+
+6) CACHE
+   Cloudflare: Purge Everything
+   Browser: Ctrl+Shift+R (o finestra in incognito)
+
+================================================================================

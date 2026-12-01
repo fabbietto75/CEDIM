@@ -1,0 +1,46 @@
+================================================================================
+  CEDIM — UPLOAD SU ARUBA (fix completo 18 maggio 2026)
+================================================================================
+
+CARTELLA SORGENTE (unica):
+  …/associazione cedim.it BACKUP JOOMLA/CEDIM HTML CREATO/
+
+NON usare: Archive ZIP Joomla (solo riferimento grafico)
+
+--------------------------------------------------------------------------------
+CARICA IN public_html (tutto il contenuto della cartella, oppure almeno):
+
+  includes/home-content.php     ← home corretta (no duplicati, no tag motion)
+  includes/helpers.php          ← CSS unico: main.css
+  includes/head.php
+  includes/site-config.php      ← CEDIM_ASSET_BUILD=20260518d
+  includes/head.php             ← commento <!-- CEDIM build … --> per verifica upload
+  includes/header.php           ← header/menu uguale su tutte le pagine
+  includes/home-content.php     ← carousel mobile + struttura Joomla
+  assets/css/main.css           ← header home/interne + carousel + articoli
+  (vedi anche UPLOAD-ARUBA-PACCHETTO-COMPLETO.txt)
+  assets/css/variables.css
+  assets/js/main.js
+
+NON caricare più: assets/css/main.build-*.css (eliminati, causavano confusione)
+
+NON sovrascrivere: data/messaggi.txt (messaggi form già ricevuti)
+
+--------------------------------------------------------------------------------
+HOME — ordine come Joomla (itemid-101)
+
+  1. Hero slideshow (CEDIM + testo)
+  2. 4 foto servizi (modulo #129) — UNA sola copia
+  3. "Una storia unica" / 10 anni… (modulo #92) — SENZA swiper duplicato
+  4. Ultime novità, form, statistiche…
+
+  Sfondo: blu #3b78a5 continuo — niente striscia bianca
+
+--------------------------------------------------------------------------------
+DOPO UPLOAD
+
+  1) Cloudflare → Purge Everything
+  2) Prova in incognito: https://www.associazionecedim.it/
+  3) Sorgente pagina: deve esserci  assets/css/main.css?v=…  (NON main.build-…)
+
+================================================================================

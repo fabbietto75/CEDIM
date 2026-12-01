@@ -1,0 +1,307 @@
+/* =====================================================================
+   CEDIM – livello grafico professionale (novembre 2026)
+   Stesso sistema grafico del sito ASOR: blu notte + oro, Playfair + Poppins.
+   Caricato dopo main.css (includes/head.php). Per tornare indietro basta
+   togliere il <link> a questo file e ripristinare assets/css/variables.css.
+   ===================================================================== */
+:root {
+  --p-navy: #1c2b3a;
+  --p-gold: #b8862b;
+  --p-gold-dark: #96691c;
+  --p-ink: #1f2328;
+  --p-muted: #5c6670;
+  --p-paper: #f6f4ef;
+  --p-line: #e3ded3;
+  --p-radius: 6px;
+  --p-shadow: 0 10px 30px rgba(18, 28, 38, .10);
+  --p-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --p-sans: "Poppins", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- Base ---------- */
+html body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+html body a:focus-visible, html body button:focus-visible, html body input:focus-visible,
+html body textarea:focus-visible { outline: 3px solid var(--p-gold) !important; outline-offset: 2px; }
+
+/* ---------- Pulsanti ---------- */
+.cedim-pro-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55em;
+  min-height: 52px; padding: 0 28px; border-radius: var(--p-radius);
+  font-family: var(--p-sans) !important; font-weight: 600 !important; font-size: 16px !important;
+  letter-spacing: .02em; text-decoration: none !important; text-shadow: none !important; white-space: nowrap;
+  transition: background-color .2s ease, color .2s ease, transform .2s ease;
+}
+.cedim-pro-btn--gold { background: var(--p-gold) !important; color: #fff !important; box-shadow: 0 8px 20px rgba(184, 134, 43, .35); }
+.cedim-pro-btn--gold:hover { background: var(--p-gold-dark) !important; transform: translateY(-1px); }
+.cedim-pro-btn--ghost { background: rgba(255, 255, 255, .08) !important; color: #fff !important; border: 1.5px solid rgba(255, 255, 255, .75); }
+.cedim-pro-btn--ghost:hover { background: #fff !important; color: var(--p-navy) !important; }
+
+/* ---------- Hero home ---------- */
+html body .t3-slideshow .img-bg { position: relative; }
+html body .t3-slideshow .img-bg::after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(16, 24, 33, .62) 0%, rgba(16, 24, 33, .70) 55%, rgba(16, 24, 33, .85) 100%);
+}
+html body .t3-slideshow .hero-logo { width: 110px !important; height: auto !important; filter: drop-shadow(0 6px 16px rgba(0, 0, 0, .35)); }
+html body .t3-slideshow .item-title { font-family: var(--p-serif) !important; text-shadow: 0 2px 18px rgba(0, 0, 0, .45) !important; }
+html body .t3-slideshow .cedim-pro-hero-sub {
+  max-width: 780px; margin: 10px auto 26px !important; font-family: var(--p-sans) !important;
+  font-size: 18px !important; line-height: 1.6 !important; color: rgba(255, 255, 255, .92) !important;
+}
+html body .t3-slideshow .cedim-pro-hero-sub strong { color: #fff; font-weight: 600; }
+.cedim-pro-hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 0 auto 22px; }
+.cedim-pro-hero-trust {
+  list-style: none !important; margin: 0 auto !important; padding: 0 !important;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px;
+  font-family: var(--p-sans); font-size: 14px; color: rgba(255, 255, 255, .86);
+}
+.cedim-pro-hero-trust li { position: relative; padding-left: 18px !important; margin: 0 !important; list-style: none !important; line-height: 1.5; }
+.cedim-pro-hero-trust li::before { content: "\2713"; position: absolute; left: 0; color: var(--p-gold); font-weight: 700; }
+/* il pulsante "Chiama" sostituisce la grande immagine del numero sotto la foto */
+html body .home-numero-banner-wrap { display: none !important; }
+
+/* ---------- Schede servizi in home ---------- */
+html body .cedim-home-cards .feature-card .count,
+html body .cedim-home-cards .feature-card [class*="count"] { display: none !important; }
+html body .cedim-home-cards .feature-card img { transition: transform .5s ease, filter .5s ease; }
+html body .cedim-home-cards .feature-card:hover img { transform: scale(1.04); }
+html body .cedim-home-cards .feature-card .features-title,
+html body .cedim-home-cards .feature-card h3 {
+  background: rgba(28, 43, 58, .94) !important; border-top: 3px solid var(--p-gold) !important;
+  font-family: var(--p-sans) !important; font-weight: 600 !important; letter-spacing: .03em; color: #fff !important;
+}
+html body .cedim-home-cards .feature-card .features-title a { color: #fff !important; }
+
+/* ---------- Fascia "Come lavoriamo" (sostituisce le statistiche) ---------- */
+html body .cedim-pro-trust { background: var(--p-navy) !important; }
+html body .cedim-pro-trust .cedim-pro-trust__title {
+  display: block !important; margin-bottom: 4px;
+  font-family: var(--p-serif) !important; font-size: 22px !important; font-weight: 600 !important;
+  line-height: 1.2 !important; letter-spacing: .01em; color: #fff !important;
+}
+html body .cedim-pro-trust .stats-subject { color: rgba(255, 255, 255, .78) !important; text-transform: none !important; letter-spacing: .01em !important; }
+html body .cedim-pro-trust .stats-item-icon { color: var(--p-gold) !important; }
+
+/* ---------- "Perché affidarsi a noi" e card ---------- */
+html body .acm-features.style-3 .features-item,
+html body .acm-features .features-item.col {
+  border-radius: var(--p-radius) !important; border-top: 3px solid var(--p-gold) !important; box-shadow: var(--p-shadow) !important;
+}
+
+/* ---------- Modulo "Raccontaci il tuo caso" ---------- */
+html body #ja-form { scroll-margin-top: 110px; }
+html body #ja-form input[type="text"], html body #ja-form input[type="email"], html body #ja-form input[type="tel"],
+html body #ja-form textarea, html body #ja-form select,
+html body .page-main form input[type="text"], html body .page-main form input[type="email"], html body .page-main form textarea {
+  border: 1px solid #cfc8b8 !important; border-radius: var(--p-radius) !important; font-size: 16px !important;
+  padding: 10px 14px !important; box-shadow: none !important;
+}
+html body #ja-form input:focus, html body #ja-form textarea:focus { border-color: var(--p-gold) !important; box-shadow: 0 0 0 3px rgba(184, 134, 43, .18) !important; }
+html body #ja-form button[type="submit"], html body #ja-form input[type="submit"],
+html body .page-main form button[type="submit"] {
+  background: var(--p-gold) !important; border: 0 !important; color: #fff !important; border-radius: var(--p-radius) !important;
+  min-height: 50px; padding: 0 34px !important; font-weight: 600 !important; letter-spacing: .06em; cursor: pointer;
+}
+
+/* ---------- Pulsanti verdi / vecchi -> palette ---------- */
+html body a.btn-success, html body .btn.btn-success, html body .btn-chiam {
+  background: var(--p-gold) !important; border: 0 !important; border-radius: var(--p-radius) !important; color: #fff !important;
+  text-shadow: none !important; padding: 12px 24px !important; font-weight: 600 !important; letter-spacing: .05em; line-height: 1.3 !important;
+  box-shadow: 0 6px 16px rgba(184, 134, 43, .28) !important; text-decoration: none !important; display: inline-block;
+}
+html body a.btn-success:hover, html body .btn-chiam:hover { background: var(--p-gold-dark) !important; }
+html body .chiamsub { background: var(--p-navy) !important; border-radius: var(--p-radius) !important; border-top: 3px solid var(--p-gold) !important; }
+
+/* ---------- Footer ---------- */
+html body .t3-footer { background: #0f1720 !important; }
+html body .t3-footer h3 { font-family: var(--p-sans) !important; font-size: 17px !important; letter-spacing: .06em; text-transform: uppercase; color: #fff !important; }
+.cedim-pro-footer-links { list-style: none !important; margin: 12px 0 0 !important; padding: 0 !important; }
+.cedim-pro-footer-links li { margin: 0 0 8px !important; list-style: none !important; }
+.cedim-pro-footer-links a { color: rgba(255, 255, 255, .80) !important; font-size: 14px; text-decoration: none !important; }
+.cedim-pro-footer-links a:hover { color: var(--p-gold) !important; }
+html body .t3-copyright { background: #0a1016 !important; border-top: 1px solid rgba(255, 255, 255, .08); }
+html body .t3-copyright a { color: var(--p-gold) !important; }
+
+/* ---------- Banner cookie compatto ---------- */
+html body #redim-cookiehint-bottom #redim-cookiehint {
+  background: rgba(15, 23, 32, .96) !important; color: #e8e8e8 !important; padding: 14px 18px !important;
+}
+html body #redim-cookiehint .cookiebuttons .btn { border-radius: 4px !important; background: var(--p-gold) !important; color: #fff !important; border: 0 !important; }
+html body #redim-cookiehint #cookiehintsubmitno { background: transparent !important; border: 1px solid rgba(255, 255, 255, .5) !important; }
+@media (min-width: 992px) {
+  html body #redim-cookiehint-bottom { left: 20px !important; right: auto !important; bottom: 20px !important; max-width: 440px; width: auto !important; }
+  html body #redim-cookiehint-bottom #redim-cookiehint { border-radius: 8px; }
+}
+
+/* ---------- Pulsanti tondi fissi del vecchio tema: sostituiti dalla barra contatti ---------- */
+html body .cedim-float-ctas { display: none !important; }
+
+/* =====================================================================
+   MENU DESKTOP (da 992 px): una riga, compatto, sottomenu a riquadro
+   ===================================================================== */
+@media (min-width: 992px) {
+  html body #t3-mainnav .nav-level0 {
+    display: flex !important; flex-wrap: nowrap !important; justify-content: center !important; align-items: center !important;
+    float: none !important; margin: 0 auto !important; padding: 0 !important;
+  }
+  html body #t3-mainnav .nav-level0 > li { float: none !important; position: relative !important; flex: 0 0 auto !important; }
+  html body #t3-mainnav .nav-level0 > li > a,
+  html body #t3-mainnav .nav-level0 > li > .sep {
+    display: inline-flex !important; align-items: center !important; gap: 6px; white-space: nowrap !important;
+    padding: 14px clamp(6px, .65vw, 14px) !important; line-height: 1.2 !important;
+    font-family: var(--p-sans) !important; font-weight: 600 !important; text-transform: uppercase !important;
+    font-size: clamp(11px, .85vw, 14px) !important; letter-spacing: .05em !important;
+    color: #fff !important; border-bottom: 2px solid transparent !important; cursor: pointer;
+  }
+  html body #t3-mainnav .nav-level0 > li:hover > a, html body #t3-mainnav .nav-level0 > li:hover > .sep { color: var(--p-gold) !important; }
+  html body #t3-mainnav .nav-level0 > li.active > a, html body #t3-mainnav .nav-level0 > li.active > .sep {
+    color: var(--p-gold) !important; border-bottom-color: var(--p-gold) !important;
+  }
+  html body #t3-mainnav .nav-level0 > li .caret {
+    position: static !important; display: inline-block !important; width: 0; height: 0; margin: 0 !important;
+    border-top: 4px solid currentColor !important; border-left: 4px solid transparent !important; border-right: 4px solid transparent !important;
+    opacity: .75; transition: transform .18s ease;
+  }
+  html body #t3-mainnav .nav-level0 > li:hover .caret { transform: rotate(180deg); }
+
+  html body #t3-mainnav .nav-level0 > li > .nav-child {
+    display: block !important; position: absolute !important; top: calc(100% + 10px) !important; left: 50% !important; right: auto !important;
+    transform: translate(-50%, 8px); min-width: 240px !important; max-width: 340px; width: max-content;
+    background: rgba(17, 26, 36, .97) !important; border: 0 !important; border-top: 3px solid var(--p-gold) !important;
+    border-radius: 0 0 var(--p-radius) var(--p-radius) !important; box-shadow: 0 18px 40px rgba(0, 0, 0, .35) !important;
+    padding: 8px 0 !important; margin: 0 !important; list-style: none !important; text-align: left !important; z-index: 9999 !important;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
+  }
+  html body #t3-mainnav .nav-level0 > li:hover > .nav-child,
+  html body #t3-mainnav .nav-level0 > li:focus-within > .nav-child {
+    opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0);
+    transition: opacity .18s ease, transform .18s ease, visibility 0s;
+  }
+  html body #t3-mainnav .nav-level0 > li > .nav-child::after { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+  html body #t3-mainnav .nav-level0 > li > .nav-child::before {
+    content: ""; position: absolute; top: -9px; left: 50%; margin-left: -8px; width: 0; height: 0;
+    border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 8px solid var(--p-gold);
+  }
+  html body #t3-mainnav .nav-level0 > li:last-child > .nav-child { left: auto !important; right: 0 !important; transform: translate(0, 8px); }
+  html body #t3-mainnav .nav-level0 > li:last-child:hover > .nav-child { transform: translate(0, 0); }
+  html body #t3-mainnav .nav-level0 > li:last-child > .nav-child::before { left: auto; right: 22px; margin-left: 0; }
+  html body #t3-mainnav .nav-level0 .nav-child li { display: block !important; float: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; }
+  html body #t3-mainnav .nav-level0 .nav-child li + li > a { border-top: 1px solid rgba(255, 255, 255, .07) !important; }
+  html body #t3-mainnav .nav-level0 .nav-child li > a {
+    display: block !important; padding: 12px 20px !important; white-space: nowrap !important;
+    font-family: var(--p-sans) !important; font-size: 14px !important; font-weight: 500 !important; text-transform: none !important;
+    letter-spacing: .01em !important; color: rgba(255, 255, 255, .88) !important; background: transparent !important; text-align: left !important;
+  }
+  html body #t3-mainnav .nav-level0 .nav-child li > a:hover { color: #fff !important; background: rgba(184, 134, 43, .22) !important; }
+}
+
+/* ---------- Barra menu fissa (computer, da 1100 px) ---------- */
+.cedim-pro-sticky { display: none; }
+@media (min-width: 1100px) {
+  html body .cedim-pro-sticky {
+    display: block; position: fixed; top: 0; left: 0; right: 0; z-index: 9980;
+    background: rgba(17, 26, 36, .97); border-bottom: 2px solid var(--p-gold); box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+    transform: translateY(-110%); transition: transform .28s ease;
+  }
+  html body .cedim-pro-sticky.is-visible { transform: translateY(0); }
+  html body .cedim-pro-sticky__inner { max-width: 1760px; margin: 0 auto; height: 62px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  html body .cedim-pro-sticky__brand { display: none; align-items: center; gap: 10px; flex: 0 0 auto; text-decoration: none !important; color: #fff !important; }
+  html body .cedim-pro-sticky__brand img { width: 40px; height: 40px; }
+  html body .cedim-pro-sticky__brand span { font-family: var(--p-serif); font-size: 18px; line-height: 1.1; letter-spacing: .06em; display: flex; flex-direction: column; }
+  html body .cedim-pro-sticky__brand small { font-family: var(--p-sans); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--p-gold); }
+  html body .cedim-pro-sticky__nav { flex: 1 1 auto; min-width: 0; }
+  html body .cedim-pro-sticky__nav > .nav-level0 { display: flex !important; flex-wrap: nowrap; justify-content: center; align-items: center; list-style: none !important; margin: 0 !important; padding: 0 !important; }
+  html body .cedim-pro-sticky__nav > .nav-level0 > li { position: relative; list-style: none !important; }
+  html body .cedim-pro-sticky__nav > .nav-level0 > li > a,
+  html body .cedim-pro-sticky__nav > .nav-level0 > li > .sep {
+    display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; padding: 21px clamp(6px, .65vw, 14px);
+    color: #fff !important; text-decoration: none !important; font-family: var(--p-sans); font-weight: 600; text-transform: uppercase;
+    font-size: clamp(11px, .82vw, 13.5px); letter-spacing: .05em; line-height: 1; border-bottom: 2px solid transparent; cursor: pointer;
+  }
+  html body .cedim-pro-sticky__nav > .nav-level0 > li:hover > a, html body .cedim-pro-sticky__nav > .nav-level0 > li:hover > .sep,
+  html body .cedim-pro-sticky__nav > .nav-level0 > li.active > a { color: var(--p-gold) !important; }
+  html body .cedim-pro-sticky__nav > .nav-level0 > li.active > a { border-bottom-color: var(--p-gold); }
+  html body .cedim-pro-sticky__nav .caret { display: inline-block; width: 0; height: 0; border-top: 4px solid currentColor; border-left: 4px solid transparent; border-right: 4px solid transparent; opacity: .75; }
+  html body .cedim-pro-sticky__nav .nav-child {
+    display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); min-width: 240px; width: max-content;
+    background: rgba(17, 26, 36, .98); border-top: 3px solid var(--p-gold); border-radius: 0 0 var(--p-radius) var(--p-radius);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .35); padding: 8px 0; margin: 0; list-style: none;
+  }
+  html body .cedim-pro-sticky__nav > .nav-level0 > li:last-child .nav-child { left: auto; right: 0; transform: none; }
+  html body .cedim-pro-sticky__nav > .nav-level0 > li:hover > .nav-child { display: block; }
+  html body .cedim-pro-sticky__nav .nav-child a { display: block; padding: 11px 20px; color: rgba(255, 255, 255, .88) !important; font-family: var(--p-sans); font-size: 14px; text-decoration: none !important; white-space: nowrap; }
+  html body .cedim-pro-sticky__nav .nav-child a:hover { color: #fff !important; background: rgba(184, 134, 43, .22); }
+  html body .cedim-pro-sticky__call { flex: 0 0 auto; min-height: 42px !important; padding: 0 14px !important; font-size: 14px !important; box-shadow: none !important; }
+  html body .cedim-pro-sticky__num { display: none; }
+}
+@media (min-width: 1440px) {
+  html body .cedim-pro-sticky__num { display: inline; }
+  html body .cedim-pro-sticky__call { padding: 0 20px !important; }
+}
+@media (min-width: 1700px) { html body .cedim-pro-sticky__brand { display: inline-flex; } }
+
+/* =====================================================================
+   TELEFONO E TABLET (fino a 991 px) + tablet touch fino a 1024 px
+   ===================================================================== */
+.cedim-pro-actionbar { display: none; }
+@media (max-width: 991px), (max-width: 1024px) and (hover: none) {
+  html body .cedim-pro-actionbar {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 9995; background: #fff;
+    border-top: 1px solid var(--p-line); box-shadow: 0 -6px 20px rgba(0, 0, 0, .12);
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); gap: 8px;
+  }
+  html body .cedim-pro-actionbar__btn {
+    flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px;
+    border-radius: var(--p-radius); text-decoration: none !important; font-family: var(--p-sans); font-size: 15px; font-weight: 600;
+    color: var(--p-navy) !important; background: var(--p-paper); border: 1px solid var(--p-line);
+  }
+  html body .cedim-pro-actionbar__btn--call { background: var(--p-gold); border-color: var(--p-gold); color: #fff !important; }
+  html body .cedim-pro-actionbar__btn--wa { background: #25d366; border-color: #25d366; color: #fff !important; }
+  html body { padding-bottom: calc(66px + env(safe-area-inset-bottom)) !important; }
+  html body #back-to-top { display: none !important; }
+  html body #redim-cookiehint-bottom { bottom: calc(66px + env(safe-area-inset-bottom)) !important; }
+}
+@media (max-width: 991px) {
+  html body .t3-slideshow .hero-logo { width: 80px !important; }
+  html body .t3-slideshow .cedim-pro-hero-sub { font-size: 15.5px !important; margin-bottom: 18px !important; padding: 0 6px; }
+  .cedim-pro-hero-ctas { flex-direction: column; align-items: stretch; gap: 10px; padding: 0 14px; }
+  .cedim-pro-btn { width: 100%; min-height: 50px; font-size: 15.5px !important; white-space: normal; text-align: center; line-height: 1.3; }
+  .cedim-pro-hero-trust { flex-direction: column; align-items: center; gap: 4px; font-size: 13px; }
+  html body .cedim-pro-trust .cedim-pro-trust__title {
+  display: block !important; margin-bottom: 4px; font-size: 18px !important; }
+  html body .page-main p[style*="justify"], html body .cedim-article p[style*="justify"] { text-align: left !important; }
+}
+
+/* ---------- Compatibilità Safari vecchi (senza "gap" nei flexbox) ---------- */
+@supports not (aspect-ratio: 1 / 1) {
+  .cedim-pro-hero-ctas, .cedim-pro-hero-trust, .cedim-pro-actionbar, .cedim-pro-sticky__inner { gap: 0 !important; }
+  .cedim-pro-hero-ctas > * { margin: 6px !important; }
+  .cedim-pro-hero-trust > li { margin: 3px 11px !important; }
+  .cedim-pro-actionbar__btn { margin: 0 4px !important; }
+  .cedim-pro-btn i, .cedim-pro-actionbar__btn i { margin-right: 7px !important; }
+  .cedim-pro-sticky__inner > * { margin: 0 6px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body *, html body *::before, html body *::after { transition: none !important; animation: none !important; }
+}
+
+/* ---------- Riquadro contatti in alto nelle pagine dei servizi e degli articoli ---------- */
+html body .cedim-pro-cta-box {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+  margin: 0 0 28px; padding: 20px 22px; background: var(--p-paper);
+  border: 1px solid var(--p-line); border-left: 4px solid var(--p-gold); border-radius: var(--p-radius);
+}
+html body .cedim-pro-cta-box__text strong { display: block; font-family: var(--p-serif); font-size: 20px; color: var(--p-navy); margin-bottom: 4px; }
+html body .cedim-pro-cta-box__text span { font-size: 14px; color: var(--p-muted); }
+html body .cedim-pro-cta-box__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cedim-pro-btn--outline { background: #fff !important; color: var(--p-navy) !important; border: 1.5px solid var(--p-navy); }
+.cedim-pro-btn--outline:hover { background: var(--p-navy) !important; color: #fff !important; }
+@media (max-width: 991px) {
+  html body .cedim-pro-cta-box { padding: 16px; }
+  html body .cedim-pro-cta-box__actions { width: 100%; flex-direction: column; }
+}
+@supports not (aspect-ratio: 1 / 1) {
+  html body .cedim-pro-cta-box, html body .cedim-pro-cta-box__actions { gap: 0 !important; }
+  html body .cedim-pro-cta-box > *, html body .cedim-pro-cta-box__actions > * { margin: 5px !important; }
+}

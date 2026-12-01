@@ -1,0 +1,10 @@
+# Dati del modulo contatti e newsletter (dati personali e sanitari): MAI su GitHub
+data/*
+!data/.gitkeep
+!data/.htaccess
+!data/LEGGIMI.txt
+# Configurazione locale (prefisso URL per MAMP)
+includes/cedim-base.local.php
+# File di sistema
+.DS_Store
+__testfonts/

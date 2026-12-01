@@ -1,0 +1,3797 @@
+@import "variables.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: 16px;
+  color: var(--text-dark);
+  background: #fff;
+  line-height: 1.6;
+}
+
+body.cedim-page-home {
+  background: var(--cedim-blue);
+}
+
+h1,
+h2,
+h3,
+.block-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  opacity: 0.92;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* —— Topbar —— */
+.ja-topbar {
+  background: var(--header-inner-topbar-bg);
+  color: #fff;
+  font-size: 16px;
+  font-family: "Poppins", system-ui, sans-serif;
+  padding: 13px 0;
+}
+
+.ja-topbar .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.topbar-left p {
+  margin: 0;
+  padding-top: 4px;
+}
+
+.topbar-right .topbar-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.topbar-right .topbar-list a {
+  color: #fff !important;
+  font-size: 17px;
+}
+
+.topbar-right .topbar-list img {
+  max-height: 44px;
+  width: auto;
+}
+
+.mobile-topbar-extra {
+  display: none;
+}
+
+/* Solo mobile: orario+email nella barra blu tra logo e hamburger; numero PNG sotto l’header */
+.cedim-header-meta-mobile {
+  display: none;
+}
+
+.cedim-post-header-phone {
+  display: none;
+}
+
+.cedim-topbar-numero-desktop {
+  display: none;
+}
+
+@media (max-width: 912px) {
+  .customtopbar-min913px {
+    display: none;
+  }
+  .mobile-topbar-extra {
+    display: block;
+    width: 100%;
+  }
+  .ja-topbar .container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 991px) {
+  /* Topbar scura nascosta: orario e email stanno nella riga del header */
+  .ja-topbar {
+    display: none !important;
+  }
+
+  /* Home: niente sigillo nell’header (solo badge telefono sotto, come Joomla/Wayback) */
+  body.cedim-page-home #t3-header .logo {
+    display: none !important;
+  }
+
+  body.cedim-page-home .cedim-header-meta-mobile {
+    flex: 1 1 auto;
+    padding-left: 15px;
+    padding-right: 8px;
+  }
+
+  body.cedim-page-home .cedim-header-meta-mobile__stack {
+    transform: none;
+  }
+
+  /* Home mobile header: solo email + menu (foto 2 Joomla) */
+  body.cedim-page-home .cedim-header-meta-mobile__orario {
+    display: none;
+  }
+
+  body.cedim-page-home .cedim-header-meta-mobile {
+    justify-content: flex-start;
+    padding-left: 15px;
+  }
+
+  body.cedim-page-home .cedim-header-meta-mobile__email-row {
+    text-align: left;
+    font-size: 13px;
+  }
+
+  body.cedim-page-home .slider-content .item-desc {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  /*
+   * Logo a sinistra | orario+email centrati nello spazio centrale | hamburger a destra
+   * (flex + margin-left:auto sul menu come all’inizio visivo)
+   */
+  #t3-header .row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    gap: 10px;
+  }
+
+  #t3-header .row > [class*="col-"] {
+    float: none !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+
+  #t3-header .logo {
+    flex: 0 0 auto;
+    align-self: center;
+    padding: 8px 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  #t3-header .logo-image {
+    display: flex;
+    align-items: center;
+    margin: 0;
+  }
+
+  #t3-header .logo-image a {
+    align-items: center;
+  }
+
+  #t3-header .logo-image .logo-img {
+    max-height: 56px;
+    display: block;
+  }
+
+  /* Menu: larghezza solo hamburger, spinto tutto a destra */
+  #t3-mainnav {
+    flex: 0 0 auto;
+    margin-left: auto;
+    align-self: center;
+    flex-grow: 0 !important;
+    width: auto !important;
+    min-width: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0 0 0 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  #t3-mainnav .navbar-header {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  /* Due righe (orario, email): blocco compatto centrato tra logo e hamburger */
+  .cedim-header-meta-mobile {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 0 14px 0 4px;
+    margin: 0;
+    color: #fff;
+    align-self: center;
+    overflow: hidden;
+  }
+
+  .cedim-header-meta-mobile__stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+    transform: translateX(-10px);
+  }
+
+  .cedim-header-meta-mobile__orario,
+  .cedim-header-meta-mobile__email-row {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+    text-align: center;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  /* Orario: più compatto e lontano dall’hamburger */
+  .cedim-header-meta-mobile__orario {
+    font-size: clamp(9px, 2.35vw, 11px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .cedim-header-meta-mobile__orario-text {
+    white-space: nowrap;
+  }
+
+  .cedim-header-meta-mobile__email-row {
+    font-size: clamp(10px, 2.85vw, 13px);
+    line-height: 1.28;
+  }
+
+  .cedim-header-meta-mobile__orario i,
+  .cedim-header-meta-mobile__email-row i {
+    margin-right: 4px;
+    opacity: 0.95;
+    font-size: 0.92em;
+  }
+
+  .cedim-header-meta-mobile__email-row a {
+    color: #fff !important;
+    text-decoration: none;
+    word-break: break-word;
+  }
+
+  @media (max-width: 400px) {
+    .cedim-header-meta-mobile {
+      padding-right: 12px;
+    }
+
+    .cedim-header-meta-mobile__stack {
+      transform: translateX(-12px);
+    }
+
+    .cedim-header-meta-mobile__orario {
+      font-size: 8.5px;
+    }
+
+    .cedim-header-meta-mobile__orario i {
+      margin-right: 3px;
+    }
+  }
+
+  /* Fascia sotto header: niente bianco “piatto” — home = trasparente + hero sotto; interne = stesso blu header */
+  .cedim-post-header-phone {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    width: 100%;
+    position: relative;
+    z-index: 5;
+    background: transparent;
+    margin: 0;
+    padding: 0;
+    line-height: 0;
+    border-bottom: none;
+  }
+
+  /* Interne (dopo la fascia c’è <main>): qui il body è bianco — continuità visiva come #t3-header */
+  .cedim-post-header-phone:has(+ main.page-main) {
+    background-color: var(--header-bar-bg);
+    background-image: linear-gradient(
+        180deg,
+        var(--header-bar-bg-mid) 0%,
+        rgba(28, 43, 58, 0.92) 100%
+      ),
+      url("../images/foto-di-sfondo-slideshow-home.jpg");
+    background-size: cover;
+    background-position: center top;
+  }
+
+  /* Home: badge telefono sotto la barra orario/email, poi hero (niente sovrapposizione col sigillo) */
+  body.cedim-page-home .cedim-post-header-phone {
+    padding-top: 56px;
+    padding-bottom: 6px;
+    z-index: 25;
+  }
+
+  body.cedim-page-home .cedim-post-header-phone + .wrap.t3-slideshow {
+    margin-top: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cedim-post-header-phone__inner.container {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0;
+    width: fit-content;
+    width: -moz-fit-content;
+    max-width: 100%;
+    margin: 0;
+    padding: 0 0 0 15px;
+    text-align: left;
+    box-sizing: border-box;
+    background: transparent;
+  }
+
+  .cedim-post-header-phone .cedim-numero-logo-wrap {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    margin: 0;
+    padding: 0;
+    line-height: 0;
+    background: transparent;
+  }
+
+  .cedim-post-header-phone .cedim-numero-logo-link--compact {
+    padding: 6px 12px;
+    border-radius: 10px;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.22);
+  }
+
+  .cedim-post-header-phone .cedim-numero-logo-img--compact {
+    max-height: 52px;
+    max-width: min(220px, 78vw);
+    width: auto;
+    height: auto;
+  }
+
+  /* Niente PNG numero enorme sotto lo slider in mobile */
+  .home-numero-banner-wrap {
+    display: none !important;
+  }
+
+  .hero-content-inner .cedim-numero-logo-wrap--hero {
+    display: none !important;
+  }
+}
+
+/* Desktop: topbar + numero centrato */
+@media (min-width: 992px) {
+  .ja-topbar .container {
+    position: relative;
+    min-height: 52px;
+  }
+
+  .cedim-topbar-numero-desktop {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    width: 180px;
+    max-width: 180px;
+    line-height: 0;
+  }
+
+  .cedim-topbar-numero-desktop .cedim-numero-logo-wrap--compact {
+    margin: 0;
+  }
+
+  .cedim-topbar-numero-desktop .cedim-numero-logo-link--compact {
+    padding: 7px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  }
+
+  .cedim-topbar-numero-desktop .cedim-numero-logo-img--compact {
+    max-height: none;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .ja-topbar .topbar-left p {
+    font-size: 17px;
+    line-height: 1.35;
+    margin-top: 4px;
+  }
+
+  .ja-topbar .far.fa-clock,
+  .ja-topbar .far.fa-envelope {
+    font-size: 1.2em;
+    margin-right: 8px;
+    vertical-align: -0.08em;
+  }
+
+  .ja-topbar .topbar-right .topbar-list {
+    gap: 20px;
+  }
+
+  .ja-topbar .topbar-right .topbar-list > li {
+    display: flex;
+    align-items: center;
+  }
+
+  .ja-topbar .topbar-right .topbar-list a {
+    font-size: 17px;
+    line-height: 1.3;
+  }
+
+  .ja-topbar .topbar-right .topbar-list img,
+  .ja-topbar .cedim-numero-logo-img--compact {
+    max-height: 48px;
+  }
+}
+
+/* —— Header (pagine interne: stesso blu/texture della home Joomla) —— */
+body.cedim-page-inner .ja-topbar {
+  background-color: var(--header-overlay-bg);
+}
+
+body.cedim-page-inner #t3-header {
+  background-color: var(--header-bar-bg);
+  background-image: linear-gradient(
+      180deg,
+      var(--header-bar-bg-mid) 0%,
+      rgba(28, 43, 58, 0.92) 100%
+    ),
+    url("../images/foto-di-sfondo-slideshow-home.jpg");
+  background-size: cover;
+  background-position: center top;
+  border-bottom: none;
+}
+
+body.cedim-page-inner .cedim-post-header-phone:has(+ .cedim-masthead) {
+  display: none !important;
+}
+
+@media (max-width: 991px) {
+  body.cedim-page-inner #t3-header {
+    background-color: var(--header-bar-bg);
+    background-image: linear-gradient(
+        180deg,
+        var(--header-bar-bg-mid) 0%,
+        rgba(28, 43, 58, 0.92) 100%
+      ),
+      url("../images/foto-di-sfondo-slideshow-home.jpg");
+    background-size: cover;
+    background-position: center top;
+  }
+}
+
+#t3-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  overflow: visible;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: var(--header-inner-bar-bg);
+}
+
+/* Header a tutta larghezza: niente “fasce” bianche ai lati della barra menu */
+#t3-header > .container {
+  max-width: 100%;
+}
+
+#t3-header .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  padding: 12px 0;
+}
+
+#t3-header .logo-image .logo-img {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+.logo-image a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-image .logo-img {
+  max-height: 72px;
+}
+
+.logo-image span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* —— Home: header come Joomla/Wayback (topbar + menu sopra lo slideshow) —— */
+@media (min-width: 992px) {
+  body.cedim-page-home .ja-topbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    background-color: var(--header-overlay-bg);
+    border-bottom: none;
+  }
+
+  body.cedim-page-home #t3-header {
+    position: absolute;
+    top: 82px;
+    left: 0;
+    right: 0;
+    z-index: 6;
+    background: transparent;
+    border-bottom: none;
+  }
+
+  body.cedim-page-home #t3-header .logo {
+    display: none;
+  }
+
+  body.cedim-page-home #t3-mainnav {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  body.cedim-page-home #t3-header .row {
+    justify-content: center;
+  }
+
+  body.cedim-page-home .cedim-post-header-phone {
+    display: none !important;
+  }
+
+  body.cedim-page-home .slider-content {
+    padding-top: 150px;
+  }
+
+  body.cedim-page-home .hero-logo {
+    max-width: 200px;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 991px) {
+  body.cedim-page-home #t3-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    background: transparent;
+    border-bottom: none;
+  }
+
+  body.cedim-page-home .slideshow-top {
+    padding-top: 0;
+    min-height: 380px;
+  }
+
+  body.cedim-page-home .slider-content {
+    padding-top: 20px;
+  }
+
+  body.cedim-page-home .hero-logo {
+    max-width: 160px;
+    margin-bottom: 10px;
+  }
+}
+
+/* Nav desktop */
+#t3-mainnav {
+  flex: 1;
+  min-width: 0;
+}
+
+.navbar-header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.nav-toggle {
+  display: none;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  line-height: 0;
+  font-size: 0;
+  color: transparent;
+}
+
+.nav-toggle:focus-visible {
+  outline: 2px solid var(--cedim-gold);
+  outline-offset: 3px;
+}
+
+.nav-toggle__box {
+  display: none;
+}
+
+.nav-toggle__bar {
+  display: block;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.t3-navbar {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.nav-level0 {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  width: 100%;
+  background: transparent;
+}
+
+.nav-level0 > li {
+  position: relative;
+}
+
+/* Il menu a tendina deve stare sopra le altre voci (altrimenti i link del dropdown non ricevono clic) */
+.nav-level0 > li:hover {
+  z-index: 500;
+}
+
+.nav-level0 > li > a,
+.nav-level0 > li > span.sep {
+  display: block;
+  padding: 18px 0;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-family: "Poppins", system-ui, sans-serif;
+  position: relative;
+}
+
+.nav-level0 > li + li {
+  margin-left: 30px;
+}
+
+.nav-level0 > li > a::after,
+.nav-level0 > li > span.sep::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 10px;
+  width: 0;
+  height: 1px;
+  background: #fff;
+  transition: width 0.35s ease;
+}
+
+.nav-level0 > li > a:hover::after,
+.nav-level0 > li > span.sep:hover::after,
+.nav-level0 > li > a:focus::after,
+.nav-level0 > li > span.sep:focus::after {
+  width: 100%;
+}
+
+.nav-level0 > li > span.sep {
+  user-select: none;
+}
+
+.nav-level0 > li > a:hover,
+.nav-level0 > li > span.sep:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  opacity: 1;
+}
+
+.nav-level0 > li.active > a,
+.nav-level0 > li.active > span.sep {
+  color: var(--header-nav-active-line);
+}
+
+.nav-level0 > li.active > a::after,
+.nav-level0 > li.active > span.sep::after {
+  width: 100%;
+  background-color: var(--header-nav-active-line);
+}
+
+.caret {
+  display: inline-block;
+  margin-left: 4px;
+  border: 4px solid transparent;
+  border-top-color: #fff;
+  vertical-align: middle;
+}
+
+.nav-child {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 100%;
+  min-width: 260px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  z-index: 1000;
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+}
+
+.nav-child li a {
+  display: block;
+  padding: 10px 16px;
+  color: #3f3f3f;
+  font-size: 16px;
+  border-bottom: 1px solid #ebe8e8;
+}
+
+.nav-child li a:hover,
+.nav-child li a:focus {
+  background: #f5f5f5;
+  color: #323232;
+}
+
+.nav-child li:last-child a {
+  border-bottom: none;
+}
+
+@media (min-width: 992px) {
+  .nav-level0 > li:hover .nav-child {
+    display: block;
+  }
+
+  .t3-navbar {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .nav-level0 {
+    justify-content: center;
+    min-width: min(880px, 100%);
+    margin: 0 auto;
+  }
+
+  body.cedim-page-inner .nav-level0 {
+    justify-content: flex-end;
+    min-width: 0;
+    margin: 0;
+  }
+
+  body.cedim-page-inner .t3-navbar {
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  .cedim-mobile-menu-head {
+    display: none !important;
+  }
+
+  .cedim-mobile-menu-scroll {
+    display: contents;
+  }
+
+  .cedim-mobile-nav-backdrop {
+    display: none !important;
+  }
+}
+
+/* Overlay menu mobile (come sito ufficiale Joomla / “Sidebar”) */
+.cedim-mobile-nav-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  background: rgba(0, 0, 0, 0.45);
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cedim-mobile-nav-backdrop[hidden] {
+  display: none !important;
+}
+
+.cedim-mobile-menu-head {
+  display: none;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--cedim-bronze);
+  color: #fff;
+}
+
+.cedim-mobile-menu-head__title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cedim-mobile-menu-head__close {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cedim-mobile-menu-head__close:hover {
+  opacity: 0.9;
+}
+
+.cedim-mobile-menu-scroll {
+  min-height: 0;
+}
+
+@media (max-width: 991px) {
+  body.cedim-mobile-menu-open {
+    overflow: hidden;
+  }
+
+  /* Menu mobile: header sopra il resto della pagina; backdrop è primo figlio dell’header, il container con il menu ha z-index sopra al backdrop. */
+  body.cedim-mobile-menu-open #t3-header {
+    z-index: 1100;
+    isolation: isolate;
+  }
+
+  body.cedim-mobile-menu-open #t3-header > .container {
+    position: relative;
+    z-index: 1002;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    padding: 3px;
+    box-sizing: border-box;
+    border: 1px solid var(--nav-toggle-ring);
+    border-radius: 4px;
+    background: transparent;
+    flex-shrink: 0;
+  }
+
+  .nav-toggle__box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+    background: var(--nav-toggle-fill);
+    border-radius: 3px;
+  }
+
+  .nav-toggle__bar {
+    width: 20px;
+    height: 2.5px;
+    flex-shrink: 0;
+  }
+
+  .cedim-mobile-menu-head {
+    display: flex;
+  }
+
+  .t3-navbar {
+    display: flex;
+    flex-direction: column;
+    order: 3;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(380px, 88vw);
+    max-width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    z-index: 1002;
+    background: #fff;
+    box-shadow: -6px 0 28px rgba(0, 0, 0, 0.18);
+    transform: translateX(100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.3s ease, visibility 0.3s;
+    overflow: hidden;
+  }
+
+  .t3-navbar.is-open {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+    z-index: 10010;
+  }
+
+  .cedim-mobile-menu-scroll {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .t3-navbar .nav-level0 {
+    flex-direction: column;
+    width: 100%;
+    justify-content: flex-start;
+    background: #fff;
+  }
+
+  .t3-navbar .nav-level0 > li {
+    border-bottom: 1px solid #e8e8e8;
+  }
+
+  .t3-navbar .nav-level0 > li > a,
+  .t3-navbar .nav-level0 > li > span.sep {
+    padding: 16px 18px;
+    color: #1a1a1a;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .t3-navbar .nav-level0 > li.active > a {
+    color: var(--cedim-bronze);
+    box-shadow: none;
+  }
+
+  .t3-navbar .nav-level0 > li > a::after,
+  .t3-navbar .nav-level0 > li > span.sep::after {
+    display: none;
+  }
+
+  .t3-navbar .nav-level0 > li > a:hover,
+  .t3-navbar .nav-level0 > li > span.sep:hover {
+    color: #1a1a1a;
+    background: #f4f4f4;
+    opacity: 1;
+  }
+
+  .t3-navbar .nav-level0 > li.active > a:hover {
+    color: var(--cedim-bronze);
+    background: #faf8f0;
+  }
+
+  .t3-navbar .nav-level0 > li > span.sep {
+    cursor: default;
+    user-select: none;
+  }
+
+  /* Freccia a destra sulle voci con sottomenu (come sidebar Joomla) */
+  .t3-navbar .nav-level0 .caret {
+    float: right;
+    margin: 5px 2px 0 8px;
+    border: none;
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 7px solid #333;
+    transform: none;
+    vertical-align: middle;
+  }
+
+  /* Sottomenu sempre visibili nel drawer (come localhost Joomla) */
+  .t3-navbar .nav-child {
+    position: static;
+    display: block;
+    box-shadow: none;
+    background: #fff;
+    padding: 0;
+    min-width: 0;
+    border-top: none;
+  }
+
+  .t3-navbar .nav-child li a {
+    padding: 11px 20px 11px 34px;
+    color: #444;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    border-bottom: 1px solid #ececec;
+  }
+
+  .t3-navbar .nav-child li:last-child a {
+    border-bottom: none;
+  }
+}
+
+/* —— Animazioni “Joomla JA / T3” (reveal scroll + hero) —— */
+.cedim-html--no-motion .cedim-animate,
+.cedim-html--no-motion .slideshow-top .img-bg img {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+.cedim-animate {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+  transition:
+    opacity 0.7s cubic-bezier(0.215, 0.61, 0.355, 1),
+    transform 0.7s cubic-bezier(0.215, 0.61, 0.355, 1);
+  transition-delay: var(--cedim-reveal-delay, 0s);
+}
+
+.cedim-animate.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Pagine interne: sempre visibili anche se animazioni non inizializzate */
+main.page-main .page-inner-wrap > .row > div.cedim-animate {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+.page-inner-main,
+.page-inner-sidebar {
+  visibility: visible !important;
+}
+
+@media (max-width: 991px) {
+  .page-inner-main,
+  .page-inner-sidebar {
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@keyframes cedimKenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.07);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slideshow-top .img-bg img {
+    animation: cedimKenBurns 26s ease-in-out infinite alternate;
+    transform-origin: center center;
+  }
+}
+
+@media (hover: hover) and (min-width: 769px) {
+  .feature-card .features-image img {
+    transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .feature-card:hover .features-image img {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes cedimQuoteCrossfade {
+  0% {
+    opacity: 0.25;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .testimonial-slide.cedim-quote-animating {
+    animation: cedimQuoteCrossfade 0.45s ease-out;
+  }
+}
+
+/* —— Hero slideshow —— */
+.t3-slideshow {
+  position: relative;
+}
+
+.slideshow-top {
+  position: relative;
+  min-height: 420px;
+  background: var(--cedim-blue);
+}
+
+.slideshow-top .img-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.slideshow-top .img-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+  opacity: 0.35;
+}
+
+body.cedim-page-home .slideshow-top .img-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(71, 89, 102, 0.55);
+  pointer-events: none;
+}
+
+body.cedim-page-home .slideshow-top .img-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.slider-content {
+  position: relative;
+  z-index: 2;
+  padding: 48px 15px 64px;
+  text-align: center;
+  color: #fff;
+}
+
+.hero-logo {
+  display: block;
+  margin: 0 auto 8px;
+  max-width: 200px;
+}
+
+.slider-content h1 {
+  font-size: clamp(28px, 5vw, 52px);
+  margin: 0 0 12px;
+  line-height: 1.15;
+}
+
+.slider-content h1 .line-cedim {
+  display: block;
+  font-size: clamp(36px, 6vw, 88px);
+  font-family: "Playfair Display", serif;
+  margin-bottom: 8px;
+}
+
+.slider-content .item-desc {
+  max-width: 900px;
+  margin: 0 auto;
+  font-size: 22px;
+  line-height: 1.45;
+  font-weight: 400;
+}
+
+.home-hero-cta {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-cedim-call,
+.btn-cedim-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 22px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.btn-cedim-call {
+  background: var(--cedim-bronze);
+  color: #1a1a1a !important;
+}
+
+.btn-cedim-call:hover {
+  filter: brightness(1.05);
+}
+
+.btn-cedim-wa {
+  background: #25d366;
+  color: #fff !important;
+}
+
+.btn-cedim-call--light,
+.btn-cedim-wa--light {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn-cedim-call--light {
+  background: var(--cedim-bronze);
+  color: #1a1a1a !important;
+}
+
+.btn-cedim-wa--light {
+  background: #25d366;
+  color: #fff !important;
+}
+
+.hero-bottom-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin: 20px 0 0;
+}
+
+.home-numero-banner-wrap {
+  text-align: center;
+  padding: 20px 15px 8px;
+  position: relative;
+  z-index: 3;
+}
+
+/* Solo desktop: niente PNG numero blu centrato sotto lo slider (topbar, mobile e footer restano) */
+@media (min-width: 992px) {
+  .home-numero-banner-wrap {
+    display: none !important;
+  }
+}
+
+/* Numero verde in stile blu (stesso link tel:, niente immagine verde) */
+.cedim-numero-blu {
+  background: linear-gradient(165deg, #13508c 0%, #1c2b3a 55%, #0a2f52 100%);
+  color: #fff !important;
+  text-decoration: none;
+  border-radius: 12px;
+  padding: 14px 20px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.25;
+  box-shadow: 0 4px 16px rgba(13, 59, 102, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cedim-numero-blu:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(13, 59, 102, 0.45);
+  opacity: 1;
+}
+
+.cedim-numero-blu__label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.92;
+}
+
+.cedim-numero-blu__num {
+  font-size: clamp(22px, 4vw, 34px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.cedim-numero-blu__hint {
+  font-size: 12px;
+  opacity: 0.88;
+  margin-top: 4px;
+}
+
+.cedim-numero-blu--compact {
+  padding: 8px 14px;
+  border-radius: 10px;
+}
+
+.cedim-numero-blu--compact .cedim-numero-blu__label {
+  font-size: 10px;
+}
+
+.cedim-numero-blu--compact .cedim-numero-blu__num {
+  font-size: clamp(15px, 2.5vw, 18px);
+  letter-spacing: 0.04em;
+}
+
+.cedim-numero-blu--compact .cedim-numero-blu__hint {
+  display: none;
+}
+
+.cedim-numero-blu--banner {
+  min-width: min(100%, 320px);
+}
+
+.cedim-numero-blu--hero .cedim-numero-blu__num {
+  font-size: clamp(26px, 5vw, 40px);
+}
+
+.cedim-numero-blu--inline {
+  display: inline-flex;
+  padding: 10px 18px;
+}
+
+.cedim-numero-blu--inline strong {
+  font-weight: 700;
+  margin-left: 6px;
+}
+
+.cedim-numero-blu--sidebar {
+  width: 100%;
+  max-width: 260px;
+}
+
+.form-info-phone {
+  margin-top: 8px;
+}
+
+/* Riquadro “Numero Verde” come grafica inviata (verde → blu): icona a sinistra, bordo su-destra-giù */
+.cedim-numero-grafica-wrap {
+  margin: 20px auto;
+  text-align: center;
+  max-width: 100%;
+}
+
+.cedim-numero-grafica {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: stretch;
+  text-decoration: none;
+  color: #1c2b3a !important;
+  background: #fff;
+  font-family: "Poppins", system-ui, sans-serif;
+  font-weight: 800;
+  line-height: 1.1;
+  max-width: 100%;
+}
+
+.cedim-numero-grafica:hover {
+  opacity: 1;
+  color: #09365c !important;
+}
+
+.cedim-numero-grafica__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px 8px 4px;
+  font-size: 2.25rem;
+  color: #1c2b3a;
+}
+
+.cedim-numero-grafica__frame {
+  border: 3px solid #1c2b3a;
+  border-left: none;
+  border-radius: 0 14px 14px 0;
+  padding: 12px 22px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  min-width: 200px;
+}
+
+.cedim-numero-grafica__label {
+  font-size: 0.95rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.cedim-numero-grafica__num {
+  font-size: clamp(1.65rem, 4vw, 2.35rem);
+  letter-spacing: 0.03em;
+}
+
+.cedim-numero-grafica__hint {
+  align-self: flex-end;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-top: 6px;
+  opacity: 0.95;
+}
+
+.cedim-numero-grafica--article .cedim-numero-grafica__frame {
+  min-width: 240px;
+}
+
+.cedim-numero-grafica--compact .cedim-numero-grafica__icon {
+  font-size: 1.35rem;
+  padding: 4px 6px 4px 0;
+}
+
+.cedim-numero-grafica--compact .cedim-numero-grafica__frame {
+  padding: 6px 12px 6px 8px;
+  border-width: 2px;
+  min-width: 0;
+}
+
+.cedim-numero-grafica--compact .cedim-numero-grafica__num {
+  font-size: 1.05rem;
+}
+
+.cedim-numero-grafica--compact .cedim-numero-grafica__label {
+  font-size: 0.65rem;
+}
+
+.cedim-numero-grafica--compact .cedim-numero-grafica__hint {
+  display: none;
+}
+
+.cedim-numero-grafica--promo .cedim-numero-grafica__num {
+  font-size: clamp(1.9rem, 4.5vw, 2.65rem);
+}
+
+.hero-content-inner .cedim-numero-logo-wrap--hero {
+  filter: none;
+}
+
+/* Logo telefono PNG: stesso riquadro bianco arrotondato ovunque (varianti = solo scala) */
+.cedim-numero-logo-wrap {
+  display: block;
+  text-align: center;
+  margin: 8px 0;
+}
+
+.cedim-numero-logo-wrap--compact {
+  margin: 4px 0;
+}
+
+.cedim-numero-logo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  text-decoration: none;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  transition: filter 0.15s ease;
+  padding: 8px 16px;
+}
+
+.cedim-numero-logo-link:hover {
+  opacity: 1;
+  filter: brightness(1.05);
+}
+
+.cedim-numero-logo-link:focus-visible {
+  outline: 2px solid var(--cedim-gold);
+  outline-offset: 2px;
+}
+
+.cedim-numero-logo-img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  vertical-align: top;
+}
+
+.cedim-numero-logo-link--inline {
+  padding: 5px 10px;
+}
+
+.cedim-numero-logo-img--inline {
+  max-height: 44px;
+  width: auto;
+  margin: 0 auto;
+}
+
+.cedim-numero-logo-img--compact {
+  max-height: 58px;
+  max-width: min(280px, 100%);
+  width: auto;
+  margin: 0 auto;
+}
+
+.cedim-numero-logo-link--article {
+  padding: 10px 18px;
+}
+
+.cedim-numero-logo-img--article {
+  max-width: min(100%, 520px);
+  max-height: 112px;
+  width: auto;
+  margin: 0 auto;
+}
+
+.cedim-numero-logo-link--hero {
+  padding: 12px 22px;
+}
+
+.cedim-numero-logo-img--hero {
+  max-width: min(100%, 560px);
+  max-height: 128px;
+  width: auto;
+  margin: 0 auto;
+}
+
+.home-numero-banner-wrap .cedim-numero-logo-wrap--article {
+  margin: 16px 0 8px;
+}
+
+.chiamsub .cedim-numero-logo-wrap--article {
+  margin: 12px auto 0;
+}
+
+/* Pulsanti chiamata fissi (mobile / tutte le viste) */
+.cedim-float-ctas {
+  position: fixed;
+  z-index: 9998;
+  right: 14px;
+  bottom: 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.cedim-float-ctas > a {
+  pointer-events: auto;
+}
+
+.cedim-call-fixed,
+.cedim-wa-fixed {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  color: #fff !important;
+  font-size: 22px;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.cedim-call-fixed {
+  background: #1c2b3a;
+}
+
+.cedim-wa-fixed {
+  background: #128c7e;
+}
+
+.cedim-call-fixed:hover,
+.cedim-wa-fixed:hover {
+  opacity: 1;
+  filter: brightness(1.08);
+}
+
+@media (min-width: 992px) {
+  .cedim-float-ctas {
+    display: none;
+  }
+}
+
+/* —— Features grids —— */
+.acm-features.style-1 {
+  background: var(--cedim-blue);
+  padding: 40px 0 48px;
+  color: #fff;
+}
+
+/* Home: 4 foto sotto hero, poi "Una storia unica" — fascia blu continua (#acm-features-129 + #92 Joomla) */
+body.cedim-page-home .cedim-home-features-block.acm-features.style-1 {
+  padding: 0 !important;
+  margin: 0;
+  background: var(--cedim-blue) !important;
+  overflow: visible;
+}
+
+body.cedim-page-home .home-numero-banner-wrap {
+  background: var(--cedim-blue);
+  margin-bottom: 0;
+}
+
+body.cedim-page-home .cedim-home-features-block .cedim-home-cards {
+  background: var(--cedim-blue);
+  padding: 0 0 8px;
+  position: relative;
+  z-index: 2;
+  margin-top: 0;
+}
+
+body.cedim-page-home .cedim-home-features-block .cedim-home-story-wrap {
+  background: var(--cedim-blue);
+  padding: 8px 15px 56px;
+  margin: 0;
+}
+
+body.cedim-page-home .cedim-home-features-block .story-block {
+  margin-bottom: 0;
+}
+
+body.cedim-page-home .cedim-home-features-block .story-block .short-title {
+  color: #000;
+  font-size: 33px;
+  font-weight: 400;
+  text-transform: none;
+  opacity: 1;
+}
+
+body.cedim-page-home #novita.acm-features.style-2 {
+  margin-top: 0;
+}
+
+/* Home desktop: 4 foto SOTTO il testo hero (niente sovrapposizione sul titolo CEDIM) */
+@media (min-width: 992px) {
+  body.cedim-page-home .t3-slideshow {
+    position: relative;
+    z-index: 1;
+  }
+
+  body.cedim-page-home .slideshow-top .slider-content {
+    padding-bottom: 56px;
+  }
+
+  body.cedim-page-home .cedim-home-features-block.acm-features.style-1 {
+    padding: 0 !important;
+    position: relative;
+    z-index: 2;
+  }
+
+  body.cedim-page-home .cedim-home-features-block .cedim-home-cards {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 28px 15px 20px;
+    box-sizing: border-box;
+    background: var(--cedim-blue);
+  }
+
+  body.cedim-page-home .acm-features.style-1 .cedim-home-cards__track {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  body.cedim-page-home .cedim-home-features-block .story-block {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  body.cedim-page-home .cedim-home-features-block .cedim-home-story-wrap {
+    padding: 24px 15px 64px;
+  }
+
+  body.cedim-page-home .cedim-home-features-block .story-block .short-title {
+    font-size: 33px;
+    margin: 0 0 8px;
+  }
+
+  body.cedim-page-home .acm-features.style-1 .story-block .block-title {
+    font-size: 50px;
+    line-height: 1.1;
+    margin: 0 0 16px;
+  }
+
+  body.cedim-page-home .acm-features.style-1 .story-block .block-intro {
+    font-size: 20px;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  body.cedim-page-home .acm-features.style-1 .cedim-home-cards__track,
+  body.cedim-page-home .acm-features.style-1 .swiper-row {
+    margin-top: 0;
+    gap: 24px;
+    max-width: 1140px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 15px;
+  }
+
+  /* Card home desktop: layout Joomla #129 (img grande sopra, titolo in .features-item) */
+  body.cedim-page-home #cedim-home-cards-module .feature-card,
+  body.cedim-page-home .cedim-home-features-block .feature-card,
+  body.cedim-page-home .acm-features.style-1 .cedim-home-cards .feature-card {
+    background-color: #191919;
+    padding: 0 0 20px;
+    margin: 0;
+    min-height: 270px;
+    max-height: 270px;
+    box-sizing: border-box;
+    text-align: center;
+    overflow: visible;
+  }
+
+  body.cedim-page-home #cedim-home-cards-module .feature-card > .features-image,
+  body.cedim-page-home .cedim-home-features-block .feature-card > .features-image,
+  body.cedim-page-home .acm-features.style-1 .cedim-home-cards .feature-card > .features-image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    overflow: hidden;
+  }
+
+  body.cedim-page-home #cedim-home-cards-module .feature-card > .features-image img,
+  body.cedim-page-home .cedim-home-features-block .feature-card > .features-image img,
+  body.cedim-page-home .acm-features.style-1 .cedim-home-cards .feature-card > .features-image img {
+    width: 100%;
+    max-width: 100%;
+    height: 188px;
+    min-height: 188px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border-radius: 0;
+  }
+
+  body.cedim-page-home #cedim-home-cards-module .feature-card .features-item,
+  body.cedim-page-home .cedim-home-features-block .feature-card .features-item,
+  body.cedim-page-home .acm-features.style-1 .cedim-home-cards .feature-card .features-item {
+    background-color: #191919;
+    padding: 19px;
+    margin: -26px 10px 0;
+    position: relative;
+    text-align: center;
+  }
+
+  body.cedim-page-home #cedim-home-cards-module .feature-card .features-title,
+  body.cedim-page-home .cedim-home-features-block .feature-card .features-title,
+  body.cedim-page-home .acm-features.style-1 .cedim-home-cards .feature-card .features-title {
+    font-size: 17px;
+    margin: -15px 0 0;
+    padding: 0;
+    background: transparent !important;
+    line-height: 1.35;
+  }
+
+  body.cedim-page-home #cedim-home-cards-module .feature-card .features-title a,
+  body.cedim-page-home .cedim-home-features-block .feature-card .features-title a,
+  body.cedim-page-home .acm-features.style-1 .cedim-home-cards .feature-card .features-title a {
+    color: var(--cedim-bronze) !important;
+  }
+
+  body.cedim-page-home #cedim-home-cards-module .feature-card .count,
+  body.cedim-page-home .cedim-home-features-block .feature-card .count,
+  body.cedim-page-home .acm-features.style-1 .cedim-home-cards .feature-card .count {
+    display: block;
+    width: 40px;
+    height: 40px;
+    line-height: 38px;
+    font-size: 16px;
+    bottom: -20px;
+    background-color: #252525;
+    border: 1px solid #191919;
+    color: #fff;
+    transform: translateX(-50%);
+  }
+
+  /* Niente frecce/carousel stile Joomla su desktop */
+  body.cedim-page-home .cedim-home-cards .swiper-button-prev,
+  body.cedim-page-home .cedim-home-cards .swiper-button-next,
+  body.cedim-page-home .acm-features.style-1 .swiper-button-prev,
+  body.cedim-page-home .acm-features.style-1 .swiper-button-next {
+    display: none !important;
+  }
+}
+
+.acm-features .swiper-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .acm-features .swiper-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .acm-features .swiper-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Home mobile: carousel a tutta larghezza, poi testo blu (sempre #3b78a5, no grigio/bianco) */
+@media (max-width: 991px) {
+  body.cedim-page-home .cedim-home-features-block .cedim-home-cards {
+    margin-top: 0;
+    padding: 0;
+    background: var(--cedim-blue);
+  }
+
+  body.cedim-page-home .cedim-home-features-block .cedim-home-story-wrap {
+    padding: 28px 20px 40px;
+  }
+
+  body.cedim-page-home .cedim-home-features-block .container.cedim-home-story-wrap {
+    max-width: 100%;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+
+  body.cedim-page-home .cedim-home-features-block .story-block {
+    margin: 0;
+    max-width: none;
+  }
+
+  body.cedim-page-home .cedim-home-features-block .story-block .short-title {
+    color: #000;
+    font-size: 22px;
+    text-transform: none;
+    margin-bottom: 10px;
+    opacity: 1;
+  }
+
+  body.cedim-page-home .acm-features.style-1 .story-block .block-title {
+    font-size: clamp(28px, 7vw, 36px);
+    line-height: 1.12;
+  }
+
+  body.cedim-page-home .acm-features.style-1 .story-block .block-intro {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  body.cedim-page-home .cedim-home-cards {
+    width: 100%;
+    background: var(--cedim-blue);
+    overflow: hidden;
+  }
+
+  body.cedim-page-home .cedim-home-cards__track {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  body.cedim-page-home .cedim-home-cards__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  body.cedim-page-home .cedim-home-cards__track .feature-card {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    scroll-snap-align: start;
+    margin: 0;
+    padding: 0 0 8px;
+    text-align: center;
+  }
+
+  body.cedim-page-home .cedim-home-cards__track .features-image {
+    margin: 0;
+    border-radius: 0;
+    overflow: hidden;
+  }
+
+  body.cedim-page-home .cedim-home-cards__track .features-image img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: 220px;
+    max-height: 320px;
+    object-fit: cover;
+    display: block;
+  }
+
+  body.cedim-page-home .cedim-home-cards__track .feature-card .features-item {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  body.cedim-page-home .cedim-home-cards__track .features-title {
+    margin: 0;
+    padding: 12px 8px 16px;
+    background: transparent;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.2rem;
+  }
+
+  body.cedim-page-home .cedim-home-cards__track .features-title a {
+    color: #fff;
+  }
+
+  body.cedim-page-home .cedim-home-cards__track .count {
+    display: none;
+  }
+
+  body.cedim-page-home .cedim-home-cards__dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 0 16px;
+    background: var(--cedim-blue);
+  }
+
+  body.cedim-page-home .cedim-home-cards__dots button {
+    width: 11px;
+    height: 11px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+  }
+
+  body.cedim-page-home .cedim-home-cards__dots button.is-active {
+    background: var(--cedim-gold);
+  }
+}
+
+@media (min-width: 992px) {
+  body.cedim-page-home .cedim-home-cards__dots {
+    display: none;
+  }
+}
+
+.feature-card {
+  text-align: center;
+  position: relative;
+  padding-bottom: 28px;
+}
+
+.feature-card .features-image {
+  display: block;
+  margin-bottom: 0;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+/* Home: non ereditare margini generici sulle card servizi */
+body.cedim-page-home #cedim-home-cards-module .feature-card .features-image,
+body.cedim-page-home .cedim-home-features-block .feature-card .features-image {
+  margin-bottom: 0;
+}
+
+.feature-card .features-image img {
+  width: 100%;
+  display: block;
+}
+
+/* Home desktop: griglia 4 colonne (dopo regole generiche .feature-card) */
+@media (min-width: 992px) {
+  body.cedim-page-home #cedim-home-cards-module .cedim-home-cards__track,
+  body.cedim-page-home .cedim-home-features-block .cedim-home-cards__track {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  body.cedim-page-home #cedim-home-cards-module .feature-card,
+  body.cedim-page-home .cedim-home-features-block .cedim-home-cards__track .feature-card {
+    flex: none !important;
+    width: auto !important;
+  }
+}
+
+.feature-card .features-title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.feature-card .features-title a {
+  color: #fff;
+}
+
+.feature-card .count {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.25);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+  line-height: 24px;
+  text-align: center;
+  /* Non intercettare i clic: altrimenti il link sull’immagine non si apre */
+  pointer-events: none;
+}
+
+.story-block {
+  text-align: center;
+  max-width: 960px;
+  margin: 0 auto 32px;
+}
+
+.story-block .short-title {
+  text-transform: lowercase;
+  font-size: 22px;
+  margin: 0 0 8px;
+  opacity: 0.95;
+}
+
+.story-block .block-title {
+  font-size: 28px;
+  margin: 0 0 16px;
+}
+
+.story-block .block-intro {
+  font-size: 20px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* —— Ultime novità (Joomla #94 / Wayback: sfondo #8a959d) —— */
+#novita.acm-features.style-2 {
+  padding: 100px 0 70px;
+  background-color: #8a959d;
+}
+
+#novita .short-title {
+  margin: 0 0 8px;
+  color: #000;
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: 33px;
+  font-weight: 400;
+  line-height: 1.25;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+#novita .block-title {
+  width: 100%;
+  margin: 0 0 24px;
+  color: #fff;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+}
+
+#novita .nav-tabs {
+  list-style: none;
+  margin: -30px 0 30px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0;
+  border-bottom: 0;
+}
+
+#novita .nav-tabs > li {
+  display: inline-block;
+  float: none;
+}
+
+#novita .nav-tabs > li + li {
+  margin-left: 30px;
+}
+
+#novita .nav-tabs > li > a {
+  display: block;
+  padding: 8px 0;
+  background: none;
+  border: 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: uppercase;
+  position: relative;
+}
+
+#novita .nav-tabs > li > a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  width: 0;
+  height: 2px;
+  background: var(--cedim-bronze);
+  transition: width 0.35s ease;
+}
+
+#novita .nav-tabs > li > a:hover,
+#novita .nav-tabs > li > a:focus {
+  color: #fff;
+  opacity: 1;
+}
+
+#novita .nav-tabs > li > a:hover::after,
+#novita .nav-tabs > li > a:focus::after {
+  width: 100%;
+}
+
+#novita .nav-tabs > li.active > a,
+#novita .nav-tabs > li.active > a:hover,
+#novita .nav-tabs > li.active > a:focus {
+  color: var(--cedim-bronze);
+  border-bottom: 0;
+}
+
+#novita .nav-tabs > li.active > a::after {
+  width: 100%;
+  background-color: var(--cedim-bronze);
+}
+
+/* fallback generico fuori da #novita */
+.nav-tabs {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.nav-tabs li a {
+  display: block;
+  padding: 10px 20px;
+  color: var(--cedim-bronze);
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+}
+
+.nav-tabs li.active a {
+  border-bottom-color: var(--cedim-bronze);
+}
+
+.tab-pane {
+  display: none;
+}
+
+.tab-pane.active {
+  display: block;
+}
+
+.features-tab-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+#novita .features-tab-grid.features-item-wrap {
+  display: flex;
+  gap: 0;
+  align-items: stretch;
+}
+
+@media (max-width: 767px) {
+  .features-tab-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.features-tab-grid .features-title {
+  font-size: 1.5rem;
+  margin: 0 0 12px;
+  color: var(--text-dark);
+}
+
+.features-tab-grid p {
+  margin: 0 0 16px;
+}
+
+.features-tab-grid.cedim-news-hero {
+  position: relative;
+  grid-template-columns: minmax(300px, 42%) minmax(0, 58%);
+  min-height: 460px;
+  gap: 0;
+  overflow: hidden;
+  background: #fff;
+}
+
+.cedim-news-hero-card {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: min(520px, 94%);
+  background: rgba(255, 255, 255, 0.96);
+  padding: 30px 30px 28px 140px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2);
+}
+
+.cedim-news-hero-icon {
+  position: absolute;
+  left: 30px;
+  top: 30px;
+  width: 94px;
+  height: 94px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #2b6f9d;
+  color: #fff;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.18);
+  font-size: 32px;
+}
+
+.features-tab-grid.cedim-news-hero .cedim-home-news-photo-wrap {
+  grid-column: 2;
+  width: 100%;
+  height: 100%;
+}
+
+.features-tab-grid.cedim-news-hero .cedim-home-news-photo {
+  max-width: none;
+  width: 100%;
+  min-height: 460px;
+  height: 100%;
+  object-fit: cover;
+}
+
+.features-tab-grid.cedim-news-hero .features-title {
+  font-size: 48px;
+  line-height: 1.03;
+  margin-bottom: 14px;
+}
+
+.features-tab-grid.cedim-news-hero p {
+  font-size: 22px;
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.features-tab-grid.cedim-news-hero .btn-primary {
+  border: 2px solid #b8c0c6;
+  border-radius: 0;
+  font-size: 23px;
+  letter-spacing: 0.02em;
+  padding: 8px 18px;
+}
+
+@media (max-width: 991px) {
+  .features-tab-grid.cedim-news-hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 16px;
+  }
+
+  .cedim-news-hero-card {
+    position: static;
+    transform: none;
+    width: 100%;
+    padding: 20px;
+    box-shadow: none;
+    background: #fff;
+  }
+
+  .cedim-news-hero-icon {
+    position: static;
+    margin: 0 0 12px;
+    width: 68px;
+    height: 68px;
+    font-size: 24px;
+  }
+
+  .features-tab-grid.cedim-news-hero .cedim-home-news-photo-wrap {
+    grid-column: auto;
+  }
+
+  .features-tab-grid.cedim-news-hero .cedim-home-news-photo {
+    min-height: 0;
+  }
+
+  .features-tab-grid.cedim-news-hero .features-title {
+    font-size: 1.8rem;
+    line-height: 1.12;
+  }
+
+  .features-tab-grid.cedim-news-hero p {
+    font-size: 1.06rem;
+    line-height: 1.45;
+  }
+
+  .features-tab-grid.cedim-news-hero .btn-primary {
+    border-radius: 4px;
+    font-size: 1rem;
+    padding: 10px 20px;
+  }
+}
+
+/* Card bianca + stemma grande + icona giornale (Joomla style-2) */
+#novita .features-item-wrap {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+
+#novita .features-item {
+  position: relative;
+  flex: 1 1 50%;
+  min-height: 380px;
+  margin: 0;
+  padding: 50px 48px 50px 130px;
+  background-color: #fff;
+  background-image: url(/assets/images/Stemma-sfondo-riquadro-Ultime-novita.jpg);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 92% auto;
+}
+
+#novita .features-icon {
+  position: absolute;
+  left: -30px;
+  top: 50px;
+  z-index: 2;
+  display: block;
+  width: 130px;
+  height: 130px;
+  line-height: 130px;
+  text-align: center;
+  color: #fff;
+  background-color: var(--cedim-blue);
+}
+
+#novita .features-icon::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1px solid var(--cedim-blue);
+  pointer-events: none;
+}
+
+#novita .features-icon i {
+  font-size: 60px;
+  line-height: 130px;
+  vertical-align: middle;
+}
+
+#novita .features-title {
+  margin: 0 0 12px;
+  color: #000;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+#novita .features-item p {
+  margin: 0 0 16px;
+  color: #757575;
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.55;
+  text-align: left;
+}
+
+#novita .features-item .btn-primary {
+  margin-top: 8px;
+  border: 2px solid #b8c0c6;
+  border-radius: 0;
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+#novita .features-image {
+  flex: 1 1 50%;
+  padding: 0;
+  margin: 0;
+}
+
+#novita .features-image img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  min-height: 380px;
+  object-fit: cover;
+}
+
+#novita .features-image.visible-mobile-only {
+  display: none;
+  margin-bottom: 16px;
+}
+
+#novita .features-image.visible-mobile-only img {
+  min-height: 0;
+  height: auto;
+}
+
+@media (max-width: 991px) {
+  #novita .features-icon {
+    position: static;
+    width: 68px;
+    height: 68px;
+    line-height: 68px;
+    margin: 0 0 14px;
+  }
+
+  #novita .features-icon i {
+    font-size: 30px;
+    line-height: 68px;
+  }
+
+  #novita .features-item {
+    padding: 28px 24px;
+    background-size: 88% auto;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  #novita.acm-features.style-2 {
+    padding: 70px 0 48px;
+  }
+
+  #novita .short-title {
+    font-size: 22px;
+  }
+
+  #novita .block-title {
+    font-size: 36px;
+  }
+
+  #novita .nav-tabs > li > a {
+    font-size: 18px;
+  }
+
+  #novita .nav-tabs > li + li {
+    margin-left: 14px;
+  }
+
+  #novita .features-item-wrap {
+    display: block;
+  }
+
+  #novita .features-image.visible-mobile-only {
+    display: block;
+  }
+
+  #novita .features-item-wrap > .features-image:not(.visible-mobile-only) {
+    display: none;
+  }
+
+  #novita .features-image img {
+    min-height: 0;
+    height: auto;
+  }
+
+  #novita .features-title {
+    font-size: 26px;
+  }
+
+  #novita .features-item p {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 992px) {
+  #novita.acm-features.style-2 > .container {
+    max-width: 1280px;
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  #novita .features-tab-grid.features-item-wrap {
+    display: flex;
+  }
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 10px 22px;
+  background: var(--cedim-blue);
+  color: #fff !important;
+  border-radius: 4px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--cedim-blue-dark);
+}
+
+/* —— Perché noi (icone lineari oro + card bianche come sito ufficiale) —— */
+.acm-features.style-3.has-bg {
+  background: var(--cedim-blue);
+  color: #fff;
+  padding: 48px 0 32px;
+  text-align: center;
+}
+
+.acm-features.style-3 .short-title {
+  font-size: 22px;
+  margin: 0 0 8px;
+}
+
+.acm-features.style-3 .block-title {
+  font-size: 28px;
+  margin: 0 0 24px;
+}
+
+.three-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  text-align: center;
+  border-top: 5px solid var(--cedim-blue-dark);
+  max-width: min(920px, 94%);
+  margin: 0 auto;
+}
+
+.three-cols .features-item {
+  border-right: 5px solid var(--cedim-blue-dark);
+}
+
+.three-cols .features-item:last-child {
+  border-right: none;
+}
+
+@media (max-width: 767px) {
+  .three-cols {
+    grid-template-columns: 1fr;
+    border-top: none;
+  }
+
+  .three-cols .features-item:first-child {
+    border-top: 5px solid var(--cedim-blue-dark);
+  }
+
+  .three-cols .features-item {
+    border-right: none;
+    border-bottom: 5px solid var(--cedim-blue-dark);
+  }
+
+  .three-cols .features-item:last-child {
+    border-bottom: none;
+  }
+}
+
+.three-cols .features-item-inner {
+  padding: 16px 14px 15px;
+  margin: 0;
+  background: #fff;
+  color: var(--text-dark);
+  min-height: 100%;
+}
+
+.three-cols .features-title {
+  color: #111;
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 8px 0 6px;
+  text-transform: none;
+}
+
+.three-cols .features-icon {
+  font-size: 32px;
+  line-height: 1;
+  display: block;
+}
+
+.three-cols .features-icon i {
+  color: var(--cedim-icon-line);
+  -webkit-font-smoothing: antialiased;
+}
+
+.three-cols p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #3a3a3a;
+}
+
+.block-bg img {
+  max-height: 68px;
+  margin-top: 18px;
+}
+
+/* Fascia full-bleed (evita margini laterali come foto 6) */
+body.cedim-page-home #ja-form.section-inner,
+body.cedim-page-home .uber-stats.style-1 {
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+
+/* —— Form contatti (fascia a tutta larghezza come Joomla / foto 5) —— */
+#ja-form.section-inner {
+  position: relative;
+  box-sizing: border-box;
+  background-color: #202022;
+  padding: 0;
+  min-height: 670px;
+  overflow: hidden;
+}
+
+#ja-form.section-inner::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: min(68%, 960px);
+  background: url("../images/mano-che-scrive-con-bilancia.jpg") no-repeat left center;
+  background-size: cover;
+  z-index: 0;
+}
+
+@media (min-width: 992px) {
+  #ja-form.section-inner::after {
+    content: "";
+    position: absolute;
+    left: min(68%, 960px);
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background: #202022;
+    z-index: 0;
+  }
+}
+
+#ja-form .container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 48px 5% 88px 15px;
+  box-sizing: border-box;
+}
+
+.ja-contact-form {
+  position: relative;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 430px;
+  margin: 40px 0 0;
+  background: #fff;
+  padding: 32px 28px 36px;
+  border-radius: 0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22);
+}
+
+/* Bordo interno oro (template JA Law Firm) */
+.ja-contact-form::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  left: 10px;
+  bottom: 10px;
+  border: 1px solid var(--cedim-form-accent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ja-contact-form > * {
+  position: relative;
+  z-index: 1;
+}
+
+.cedim-form-notice {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.cedim-form-notice--ok {
+  background: #e8f5e9;
+  border: 1px solid #a5d6a7;
+  color: #1b5e20;
+}
+
+.cedim-form-notice--error {
+  background: #ffebee;
+  border: 1px solid #ef9a9a;
+  color: #b71c1c;
+}
+
+.cedim-form-notice--error a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+#ja-form .form-info {
+  text-align: center;
+}
+
+#ja-form .block-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.65rem, 4vw, 2.15rem);
+  font-weight: 700;
+  margin: 0 0 14px;
+  color: #111;
+  line-height: 1.2;
+}
+
+#ja-form .block-title::after {
+  content: "";
+  display: block;
+  width: 52px;
+  height: 3px;
+  margin: 12px auto 0;
+  background: var(--cedim-form-accent);
+  border-radius: 1px;
+}
+
+#ja-form .form-info p {
+  margin: 0 0 20px;
+}
+
+#ja-form .form-info a {
+  color: var(--cedim-form-accent);
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.form-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.form-list li {
+  margin-bottom: 12px;
+}
+
+.form-list input,
+.form-list textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ccc;
+  font-family: inherit;
+  font-size: 15px;
+  border-radius: 4px;
+}
+
+.form-list textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.form-list label {
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.form-list label a {
+  color: var(--cedim-form-accent);
+  text-decoration: underline;
+}
+
+.btn-send {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 13px 32px;
+  background: var(--cedim-form-accent);
+  color: #fff !important;
+  font-weight: 700;
+  border-radius: 3px;
+  border: 2px solid var(--cedim-form-accent);
+  cursor: pointer;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--cedim-form-accent);
+}
+
+.btn-send:hover {
+  background: #96691c;
+  border-color: #96691c;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #96691c;
+}
+
+@media (max-width: 991px) {
+  #ja-form.section-inner {
+    min-height: 0;
+  }
+
+  #ja-form.section-inner::before {
+    width: 100%;
+    height: 260px;
+    position: relative;
+    display: block;
+  }
+
+  #ja-form .container {
+    justify-content: center;
+    padding: 24px 15px 72px;
+  }
+
+  .ja-contact-form {
+    max-width: 100%;
+    margin-top: 0;
+  }
+}
+
+/* —— Statistiche (barra icone a tutta larghezza, come Joomla) —— */
+.uber-stats {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: var(--cedim-blue);
+  color: #fff;
+  overflow: visible;
+}
+
+.uber-stats > .container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.stats-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  text-align: center;
+  width: 100%;
+  background: var(--cedim-blue-deep);
+  position: relative;
+  z-index: 2;
+}
+
+body.cedim-page-home .uber-stats .stats-list {
+  transform: translateY(-48px);
+  margin-bottom: -48px;
+}
+
+@media (max-width: 767px) {
+  .stats-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.stats-list li {
+  background: var(--cedim-blue-deep);
+  padding: 28px 16px;
+  border-radius: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.stats-list li:first-child {
+  border-left: none;
+}
+
+.stats-item-icon {
+  font-size: 36px;
+  display: block;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+.stats-item-icon i {
+  color: var(--cedim-icon-line);
+  -webkit-font-smoothing: antialiased;
+}
+
+.stats-item-counter {
+  font-size: 2rem;
+  font-weight: 700;
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-subject {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* —— Testimonianze —— */
+.acm-testimonials {
+  padding: 48px 0 56px;
+  background: #f0f0f0;
+}
+
+.acm-testimonials .short-title {
+  text-align: center;
+  font-size: 22px;
+  margin: 0 0 8px;
+}
+
+.acm-testimonials .block-title {
+  text-align: center;
+  font-size: 28px;
+  margin: 0 0 32px;
+}
+
+.testimonial-slide {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 32px 24px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.testimonial-text {
+  font-size: 18px;
+  font-style: italic;
+  color: #555;
+  margin: 0 0 16px;
+}
+
+.author-info-text {
+  color: var(--cedim-bronze);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.author-image img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.testimonial-nav {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.testimonial-nav button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--cedim-blue);
+  color: #fff;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.testimonial-nav button:hover {
+  background: var(--cedim-blue-dark);
+}
+
+.cedim-related-posts {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid #e3e7ee;
+}
+
+.cedim-related-posts h2 {
+  font-size: 1.35rem;
+  margin: 0 0 10px;
+}
+
+.cedim-related-posts ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.cedim-related-posts li {
+  margin: 0 0 8px;
+}
+
+/* —— Hero footer CTA —— */
+.acm-hero {
+  position: relative;
+  color: #fff;
+  text-align: center;
+  padding: 56px 15px 64px;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(40%);
+}
+
+.acm-hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-content-inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero-line-1 {
+  font-size: clamp(18px, 3vw, 24px);
+  font-weight: 600;
+  margin-bottom: 20px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-content-inner .nv-big {
+  max-width: 420px;
+  margin: 16px auto;
+  display: block;
+}
+
+.btn-success-lg {
+  display: inline-block;
+  padding: 14px 32px;
+  background: #b8862b;
+  color: #fff !important;
+  font-weight: 700;
+  border-radius: 8px;
+  font-size: 17px;
+  box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.25);
+}
+
+.btn-success-lg:hover {
+  background: #4cae4c;
+}
+
+.hero-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.overlay-dark {
+  position: absolute;
+  inset: 0;
+  background: rgba(28, 43, 58, 0.75);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* —— Torna su: tutte le pagine (footer), comparsa animata allo scroll —— */
+#back-to-top {
+  position: fixed;
+  bottom: 148px;
+  right: 14px;
+  z-index: 9999;
+  opacity: 0;
+  transform: translate3d(0, 20px, 0) scale(0.92);
+  pointer-events: none;
+  transition:
+    opacity 0.34s cubic-bezier(0.33, 1, 0.68, 1),
+    transform 0.34s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+#back-to-top:not(.hidden) {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+}
+
+#back-to-top.hidden {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0) scale(0.92);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #back-to-top {
+    transition: none;
+  }
+
+  #back-to-top button {
+    transition: none;
+  }
+}
+
+#back-to-top button {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 10px;
+  border: 2px solid #fff;
+  background: var(--cedim-back-top-blue);
+  color: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  box-shadow: none;
+  transition: transform 0.2s ease, filter 0.2s ease, background-color 0.2s ease;
+}
+
+#back-to-top button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+#back-to-top button:active {
+  transform: translateY(0);
+}
+
+#back-to-top button:focus-visible {
+  outline: 2px solid var(--cedim-gold);
+  outline-offset: 3px;
+}
+
+@media (min-width: 992px) {
+  #back-to-top {
+    bottom: 100px;
+    right: 18px;
+  }
+}
+
+/* —— Footer —— */
+#t3-footer {
+  background: var(--footer-bg);
+  color: #ccc;
+  padding: 40px 0 0;
+}
+
+.t3-footnav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid #333;
+}
+
+@media (max-width: 767px) {
+  .t3-footnav {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  #t3-footer .topbar-list {
+    align-items: center;
+  }
+
+  .t3-footnav > div:last-child {
+    justify-content: center;
+  }
+}
+
+#t3-footer .topbar-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  justify-content: flex-start;
+}
+
+/* Numero in footer: stessa forma del resto del sito, più piccolo */
+#t3-footer .cedim-numero-logo-link {
+  padding: 5px 11px;
+  border-radius: 8px;
+}
+
+#t3-footer .cedim-numero-logo-img--compact {
+  max-height: 40px;
+  max-width: min(220px, 100%);
+}
+
+.t3-footnav h3 {
+  color: #fff;
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 8px;
+  max-width: 360px;
+}
+
+.newsletter-form input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #555;
+  border-radius: 4px;
+  background: #2a2a2a;
+  color: #fff;
+}
+
+.newsletter-form button {
+  padding: 10px 16px;
+  background: var(--cedim-blue);
+  border: none;
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.social-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.social-list a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: #3a3a3a;
+  border-radius: 50%;
+  color: #fff;
+}
+
+.social-list a:hover {
+  background: var(--cedim-blue);
+}
+
+/* Footer sinistra: Facebook, Twitter, Instagram sotto email (cerchi bianchi) */
+.cedim-footer-social {
+  margin: 14px 0 0;
+  padding: 0;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.cedim-footer-social a {
+  width: 38px;
+  height: 38px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  color: #fff;
+  font-size: 15px;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.cedim-footer-social a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #fff;
+  color: #fff;
+}
+
+@media (max-width: 767px) {
+  .cedim-footer-social {
+    justify-content: center;
+  }
+}
+
+.t3-footnav > div:last-child {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.cedim-asor-partner--footer {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cedim-asor-partner__link {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none !important;
+  line-height: 1.15;
+}
+
+.cedim-asor-partner__logo {
+  display: block;
+  width: 110px;
+  max-width: 110px;
+  height: auto;
+  flex: 0 0 auto;
+}
+
+.cedim-asor-partner__name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.cedim-asor-partner__line {
+  display: block;
+  color: #fff !important;
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.cedim-asor-partner--footer .cedim-asor-partner__link {
+  line-height: 1.15;
+}
+
+@media (max-width: 767px) {
+  .hidden-xs {
+    display: none !important;
+  }
+}
+
+.t3-copyright {
+  padding: 32px 15px 48px;
+  color: #fff;
+}
+
+.t3-copyright h2 {
+  margin: 48px 0 8px;
+  font-size: 28px;
+}
+
+.t3-copyright p {
+  margin: 8px auto;
+  max-width: 800px;
+  font-size: 15px;
+}
+
+.t3-copyright .fine-print {
+  font-size: 12px;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+/* —— Cookie bar —— */
+#redim-cookiehint-bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10000;
+  background: rgba(40, 40, 40, 0.97);
+  color: #fff;
+  padding: 10px 12px;
+  font-size: 13px;
+  box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.2);
+}
+
+#redim-cookiehint {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cookiebuttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.cookiebuttons .btn {
+  padding: 8px 16px;
+  background: var(--cedim-bronze);
+  color: #fff !important;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.cookiebuttons a:not(.btn) {
+  color: var(--cedim-gold);
+  text-decoration: underline;
+  margin-left: 8px;
+}
+
+/* —— Pagine interne (articoli) —— */
+.page-main {
+  padding: 32px 0 56px;
+  background: #f9f9f9;
+}
+
+.page-inner-wrap .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.page-inner-main {
+  flex: 1 1 calc(100% - 320px);
+  max-width: calc(100% - 320px);
+  min-width: 0;
+}
+
+.cedim-article {
+  background: #fff;
+  padding: 28px 24px 36px;
+  border-radius: 6px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--text-dark);
+}
+
+.cedim-article .article-image,
+.cedim-article .item-image {
+  margin-bottom: 20px;
+}
+
+.cedim-article .item-image img,
+.cedim-article img {
+  max-width: 100%;
+  height: auto;
+}
+
+.cedim-article h1,
+.cedim-article h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  color: var(--cedim-blue-dark);
+}
+
+.page-inner-sidebar {
+  flex: 0 0 320px;
+  max-width: 320px;
+  padding-left: 8px;
+}
+
+.page-inner-sidebar .cedim-numero-logo-img--article {
+  max-width: min(100%, 260px);
+}
+
+.chiamsub {
+  background-color: #334d5c !important;
+  border-radius: 8px;
+  padding: 18px 16px 24px;
+  color: #fff !important;
+  margin-bottom: 20px;
+}
+
+.chiamsub h3 {
+  color: #fff !important;
+  font-size: 1rem !important;
+  margin: 0 0 12px;
+}
+
+.chiamsub__lead,
+.chiamsub__phone-label {
+  font-size: 0.95rem;
+  margin: 0 0 10px;
+  color: #fff !important;
+}
+
+.chiamsub__cta {
+  margin: 0 0 14px;
+}
+
+.chiamsub .btn-chiam,
+.chiamsub .btn-success {
+  display: inline-block;
+  padding: 10px 18px;
+  background: #b8862b;
+  color: #fff !important;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.chiamsub__phone {
+  text-align: center;
+  margin-top: 16px;
+}
+
+.cedim-asor-partner--sidebar {
+  margin-top: 16px;
+  text-align: center;
+  background: transparent !important;
+  border: none !important;
+  padding: 0;
+}
+
+.cedim-asor-partner--sidebar .cedim-asor-partner__link {
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.cedim-asor-partner--sidebar .cedim-asor-partner__logo {
+  width: 100px;
+  max-width: 100px;
+}
+
+.cedim-asor-partner--sidebar .cedim-asor-partner__name {
+  align-items: center;
+  text-align: center;
+}
+
+.cedim-asor-partner--sidebar .cedim-asor-partner__line {
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+/* Sidebar articoli (Joomla: mod_articles_popular + mod_articles_latest) */
+.cedim-sidebar-articles {
+  margin-top: 8px;
+}
+
+.cedim-sidebar-articles .t3-module {
+  background: transparent;
+  color: #252525;
+  margin-bottom: 26px;
+}
+
+.cedim-sidebar-articles .module-title {
+  background: transparent;
+  color: #252525;
+  font-size: 16px;
+  font-family: "Poppins", sans-serif;
+  margin: 0 0 13px;
+  padding: 0 0 13px;
+  position: relative;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.cedim-sidebar-articles .module-title::after {
+  content: "";
+  position: absolute;
+  width: 30px;
+  border-bottom: 2px solid var(--cedim-bronze);
+  bottom: 0;
+  left: 0;
+}
+
+.cedim-sidebar-articles ul.mostread,
+.cedim-sidebar-articles ul.latestnews {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cedim-sidebar-articles ul.mostread li,
+.cedim-sidebar-articles ul.latestnews li {
+  padding: 13px 0;
+  overflow: hidden;
+}
+
+.cedim-sidebar-articles ul.mostread li:first-child,
+.cedim-sidebar-articles ul.latestnews li:first-child {
+  padding-top: 0;
+}
+
+.cedim-sidebar-articles ul.mostread li:last-child,
+.cedim-sidebar-articles ul.latestnews li:last-child {
+  padding-bottom: 0;
+}
+
+.cedim-sidebar-articles ul.mostread img,
+.cedim-sidebar-articles ul.latestnews img {
+  width: 35%;
+  max-width: 110px;
+  float: left;
+  margin: 0 13px 0 0;
+  height: auto;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.cedim-sidebar-articles ul.mostread a,
+.cedim-sidebar-articles ul.latestnews a {
+  color: #252525;
+  font-size: 13px;
+  font-weight: 400;
+  display: block;
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.cedim-sidebar-articles ul.mostread a:hover,
+.cedim-sidebar-articles ul.latestnews a:hover,
+.cedim-sidebar-articles ul.mostread a:focus,
+.cedim-sidebar-articles ul.latestnews a:focus {
+  color: var(--cedim-bronze);
+}
+
+/* Voce evidenziata come sul sito Joomla */
+.cedim-sidebar-articles ul.mostread li:nth-child(3) a {
+  color: var(--cedim-bronze);
+}
+
+.blog .item,
+.blog .items-row {
+  margin-bottom: 24px;
+}
+
+.blog h2.article-title {
+  font-size: 1.25rem;
+}
+
+.blog h2.article-title a {
+  color: var(--cedim-blue-dark);
+}
+
+/* —— Masthead pagine interne (Joomla mod_jamasthead) —— */
+.cedim-masthead {
+  position: relative;
+  z-index: 2;
+}
+
+.cedim-masthead .ja-masthead {
+  position: relative;
+  min-height: 265px;
+  height: 320px;
+  max-height: 360px;
+  background-color: var(--cedim-blue);
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.cedim-masthead .ja-masthead::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--cedim-blue);
+  opacity: 0.82;
+  z-index: 0;
+}
+
+.cedim-masthead .ja-masthead-detail {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto;
+  padding: 150px 26px 60px;
+  text-align: center;
+  width: 100%;
+  max-width: 1140px;
+  box-sizing: border-box;
+}
+
+.cedim-masthead .ja-masthead-detail::before {
+  content: "";
+  display: block;
+  width: 85px;
+  height: 85px;
+  margin: -20px auto 12px;
+  background: url("../images/logo-CEDIM-solo-simbolo-200px.png") center / contain no-repeat;
+}
+
+.cedim-masthead .ja-masthead-title {
+  margin: 10px 0 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(28px, 4.5vw, 60px);
+  font-weight: 600;
+  line-height: 1.12;
+  color: #fff !important;
+}
+
+.cedim-masthead .ja-masthead-description {
+  margin-top: 12px;
+  font-size: 18px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+body.cedim-page-inner main.page-main {
+  position: relative;
+  z-index: 3;
+  background: #fff;
+}
+
+@media (max-width: 991px) {
+  .cedim-masthead .ja-masthead {
+    height: auto;
+    min-height: 200px;
+  }
+
+  .cedim-masthead .ja-masthead-detail {
+    padding: 100px 20px 40px;
+  }
+
+  .cedim-masthead .ja-masthead-detail::before {
+    width: 64px;
+    height: 64px;
+    margin-top: 0;
+  }
+
+  .cedim-masthead .ja-masthead-title {
+    font-size: clamp(24px, 7vw, 36px);
+  }
+}
+
+@media (max-width: 991px) {
+  .page-inner-main,
+  .page-inner-sidebar {
+    flex: 0 0 100%;
+    max-width: 100%;
+    padding-left: 0;
+  }
+
+  .page-inner-sidebar {
+    margin-top: 32px;
+  }
+}

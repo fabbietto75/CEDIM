@@ -1,0 +1,58 @@
+Sito CEDIM in HTML/CSS/PHP (locale)
+===================================
+
+Avvio dal terminale (dalla cartella CEDIM):
+
+  php -S localhost:8080
+
+Poi apri nel browser: http://localhost:8080/
+
+In alternativa: ./serve.sh
+
+Se PHP da Homebrew dà errore "dyld" / ICU:
+  1) Ripara Homebrew:  brew reinstall php
+     oppure:            brew reinstall icu4c php
+  2) Oppure usa Docker (installa Docker Desktop), poi:
+       docker compose up
+     e apri http://localhost:8080/
+  3) Oppure installa MAMP e usa il PHP incluso nel terminale, es.:
+       /Applications/MAMP/bin/php/php8.2.0/bin/php -S localhost:8080
+     (il percorso dipende dalla versione MAMP)
+
+MAMP in sottocartella (es. http://localhost/Cedim/)
+  Se CSS e immagini non si vedono, il prefisso URL è in includes/cedim-base.local.php
+  (return '/Cedim' o il nome esatto della cartella nell'URL). In produzione in radice
+  dominio elimina quel file oppure imposta return '';
+
+Colori e tema
+-------------
+Modifica il file: assets/css/variables.css
+(le variabili CSS --cedim-blue, --cedim-bronze, ecc. si applicano a tutto il sito)
+
+Struttura
+---------
+- index.php              homepage
+- chi-siamo.php, funzionamento.php, domande-frequenti-f-a-q.php
+- associazione/*.php     pagine sezione Associazione (blog, news, articoli con ?slug=)
+- servizi/*.php
+- contatti-legacy/contatti.php
+- contattaci/privacy-cookies.php
+- home/privacy-cookies.php
+- content/partials/      testi HTML estratti da Joomla (modificabili)
+- assets/images/         immagini
+- data/                  messaggi contatti e newsletter (generati in locale)
+
+Moduli PHP
+----------
+- contact-handler.php    riceve il modulo "Raccontaci il tuo caso" (salva in data/messaggi.txt)
+- newsletter.php         iscrizione newsletter (salva in data/newsletter.txt)
+
+Nota: serve PHP installato e funzionante. Il file index.html non è più usato: la homepage è index.php.
+
+Aruba / associazionecedim.it — se solo la home si vede e le altre pagine danno 404:
+  1) Carica il file .htaccess nella ROOT (FTP: attiva "mostra file nascosti")
+  2) Carica cedim-fallback-router.php nella ROOT
+  3) Verifica che esistano chi-siamo.php, funzionamento.php, cartelle associazione/ e servizi/
+  4) Test: https://www.associazionecedim.it/chi-siamo.php (deve aprirsi)
+     e https://www.associazionecedim.it/chi-siamo.html (deve aprirsi dopo il fix)
+  Se .php funziona ma .html no → manca .htaccess o mod_rewrite disattivato (il fallback router aiuta).

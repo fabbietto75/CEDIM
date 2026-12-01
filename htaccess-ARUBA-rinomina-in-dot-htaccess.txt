@@ -1,0 +1,23 @@
+# CEDIM — URL .html come Joomla (richiede mod_rewrite su Apache/Aruba)
+DirectoryIndex index.php index.html
+
+Options +FollowSymLinks -MultiViews
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  RewriteRule ^index\.html$ / [R=301,L]
+
+  RewriteRule ^contattaci\.html$ contatti-legacy/contatti.php [L,QSA]
+
+  RewriteRule ^associazione/news/([^/]+)\.html$ associazione/news-articolo.php?slug=$1 [L,QSA]
+  RewriteRule ^associazione/blog/([^/]+)\.html$ associazione/blog-articolo.php?slug=$1 [L,QSA]
+
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)\.html$ $1.php [L,QSA]
+</IfModule>
+
+# Fallback se mod_rewrite non è attivo (tipico se .htaccess non viene letto)
+ErrorDocument 404 /cedim-fallback-router.php

@@ -1,0 +1,2 @@
+Cartella scrivibile da PHP (form contatti e newsletter).
+Non caricare messaggi.txt di test dal computer — si creano da soli sul server.
