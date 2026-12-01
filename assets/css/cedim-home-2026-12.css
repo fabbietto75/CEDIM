@@ -118,3 +118,20 @@ html:not(#a1):not(#a2):not(#a3) body .cedim-footer-linkedin__ico { display: bloc
 @media (min-width: 913px) {
   html:not(#a1):not(#a2):not(#a3) body #back-to-top { bottom: 128px !important; }
 }
+
+/* ---------- 5) Apertura come il sito originale (richiesta 1/12 ore 21:25) ----------
+   testo più grande su righe più strette, logo più grande dove c'è spazio */
+@media (min-width: 992px) {
+  html:not(#a1):not(#a2):not(#a3) body.cedim-page-home .t3-slideshow .cedim-pro-hero-sub {
+    max-width: 900px !important; font-size: clamp(16px, 2.15vh, 20px) !important; line-height: 1.5 !important;
+  }
+}
+@media (min-width: 992px) {
+  /* logo: usa i pixel liberi sotto le schede (misurati su 17 schermi) */
+  html:not(#a1):not(#a2):not(#a3) body.cedim-page-home .t3-slideshow .hero-logo {
+    width: clamp(60px, min(calc(130vh - 838px), calc(35vh - 121px)), 215px) !important;
+  }
+}
+@media (min-width: 992px) and (max-height: 720px) {
+  html:not(#a1):not(#a2):not(#a3) body.cedim-page-home .t3-slideshow .hero-logo { width: clamp(60px, calc(60vh - 291px), 140px) !important; }
+}
