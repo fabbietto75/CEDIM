@@ -1,0 +1,52 @@
+CEDIM — PASSAGGIO A INDIRIZZI .html (dicembre 2026)
+====================================================
+
+Cosa cambia
+- Tutti i link del sito (menu, footer, home, assistente virtuale, articoli) sono ora .html.
+- Il canonical di ogni pagina punta all'indirizzo .html.
+- I vecchi indirizzi .php fanno redirect permanente (301) al corrispondente .html,
+  così Google trasferisce il posizionamento e non vede pagine doppie.
+- Eliminate le 17 pagine "ponte" .html (noindex + meta refresh verso .php)
+  che confondevano Google.
+
+Pubblicazione su Aruba (FTP) — in quest'ordine
+1. Caricare tutti i file del repository (sovrascrivendo).
+2. Rinominare sul server  htaccess-ARUBA-rinomina-in-dot-htaccess.txt  in  .htaccess
+   (nella cartella principale del sito). Se esiste già un .htaccess, prima scaricarne una copia.
+3. ELIMINARE dal server queste vecchie pagine ponte (se presenti), altrimenti
+   bloccano le nuove regole:
+     chi-siamo.html
+     contattaci.html
+     domande-frequenti-f-a-q.html
+     funzionamento.html
+     contattaci/privacy-cookies.html
+     home/privacy-cookies.html
+     servizi/errata-diagnosi.html
+     servizi/malpratica-medica.html
+     servizi/risarcimento-da-trasfusione-sangue-infetto.html
+     associazione/adesione.html
+     associazione/blog.html
+     associazione/codice-etico.html
+     associazione/news.html
+     associazione/normativa.html
+     associazione/partners-cedim.html
+     associazione/sedi-operative.html
+     associazione/staff-tecnico-scientifico.html
+   ELIMINARE anche eventuali vecchi file statici rimasti dal sito Joomla
+   dentro  associazione/news/  e  associazione/blog/  (file .html veri):
+   gli articoli ora sono generati da news-articolo.php e blog-articolo.php.
+
+Verifica (2 minuti, dal browser)
+- https://www.associazionecedim.it/chi-siamo.html            -> pagina normale
+- https://www.associazionecedim.it/chi-siamo.php             -> deve diventare .html nella barra
+- https://www.associazionecedim.it/associazione/news-articolo.php?slug=46-operata-errore-dei-medici-forbici-nell-addome-per-9-anni
+                                                              -> deve diventare /associazione/news/46-....html
+- https://www.associazionecedim.it/contatti-legacy/contatti.php -> deve diventare /contattaci.html
+- Inviare un messaggio di prova dal modulo in home.
+Se le pagine .html danno "Pagina non trovata", il .htaccess non è attivo:
+riaprire il punto 2.
+
+Google Search Console
+- Sitemap: inviare di nuovo  https://www.associazionecedim.it/sitemap.xml  (43 indirizzi).
+- Controllo URL: chiedere l'indicizzazione di home, chi-siamo.html, servizi/malpratica-medica.html.
+- Nelle settimane successive i vecchi .php spariranno da Google da soli (redirect 301).

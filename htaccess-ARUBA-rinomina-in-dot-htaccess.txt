@@ -1,4 +1,5 @@
 # CEDIM — URL .html come Joomla (richiede mod_rewrite su Apache/Aruba)
+# Tutti gli indirizzi pubblici sono .html; i vecchi .php fanno redirect 301 al .html.
 DirectoryIndex index.php index.html
 
 Options +FollowSymLinks -MultiViews
@@ -7,8 +8,25 @@ Options +FollowSymLinks -MultiViews
   RewriteEngine On
   RewriteBase /
 
-  RewriteRule ^index\.html$ / [R=301,L]
+  # --- 301: vecchi indirizzi .php -> .html ---
+  # THE_REQUEST = indirizzo scritto dal visitatore/Google, quindi niente loop con le riscritture interne.
+  # Solo GET/HEAD: i moduli (POST) non vengono toccati.
+  RewriteCond %{THE_REQUEST} ^(GET|HEAD)\s/+index\.(php|html)[\s?] [NC]
+  RewriteRule ^ / [R=301,L]
 
+  RewriteCond %{THE_REQUEST} ^(GET|HEAD)\s/+contatti-legacy/contatti\.php[\s?] [NC]
+  RewriteRule ^ /contattaci.html [R=301,L]
+
+  RewriteCond %{THE_REQUEST} ^(GET|HEAD)\s/+associazione/news-articolo\.php\?slug=([a-z0-9-]+) [NC]
+  RewriteRule ^ /associazione/news/%2.html? [R=301,L]
+
+  RewriteCond %{THE_REQUEST} ^(GET|HEAD)\s/+associazione/blog-articolo\.php\?slug=([a-z0-9-]+) [NC]
+  RewriteRule ^ /associazione/blog/%2.html? [R=301,L]
+
+  RewriteCond %{THE_REQUEST} ^(GET|HEAD)\s/+(chi-siamo|funzionamento|domande-frequenti-f-a-q|contattaci/privacy-cookies|home/privacy-cookies|servizi/(malpratica-medica|errata-diagnosi|risarcimento-da-trasfusione-sangue-infetto)|associazione/(adesione|blog|codice-etico|news|normativa|partners-cedim|sedi-operative|staff-tecnico-scientifico))\.php[\s?] [NC]
+  RewriteRule ^ /%2.html [R=301,L]
+
+  # --- Riscritture interne .html -> .php (l'indirizzo resta .html) ---
   RewriteRule ^contattaci\.html$ contatti-legacy/contatti.php [L,QSA]
 
   RewriteRule ^associazione/news/([^/]+)\.html$ associazione/news-articolo.php?slug=$1 [L,QSA]

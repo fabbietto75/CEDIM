@@ -13,19 +13,19 @@ BASE = (sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8080').rstrip('/
 JS = 'assets/js/cedim-assistente.js'
 
 PAGINE = [
-    ('/chi-siamo.php', "L'associazione"), ('/funzionamento.php', "L'associazione"),
-    ('/domande-frequenti-f-a-q.php', 'Domande frequenti'),
-    ('/servizi/malpratica-medica.php', 'Servizi'), ('/servizi/errata-diagnosi.php', 'Servizi'),
-    ('/servizi/risarcimento-da-trasfusione-sangue-infetto.php', 'Servizi'),
-    ('/associazione/adesione.php', "L'associazione"), ('/associazione/codice-etico.php', "L'associazione"),
-    ('/associazione/sedi-operative.php', "L'associazione"), ('/associazione/staff-tecnico-scientifico.php', "L'associazione"),
-    ('/associazione/partners-cedim.php', "L'associazione"), ('/associazione/normativa.php', 'Normativa'),
-    ('/associazione/news.php', 'News'), ('/associazione/blog.php', 'Blog'),
+    ('/chi-siamo.html', "L'associazione"), ('/funzionamento.html', "L'associazione"),
+    ('/domande-frequenti-f-a-q.html', 'Domande frequenti'),
+    ('/servizi/malpratica-medica.html', 'Servizi'), ('/servizi/errata-diagnosi.html', 'Servizi'),
+    ('/servizi/risarcimento-da-trasfusione-sangue-infetto.html', 'Servizi'),
+    ('/associazione/adesione.html', "L'associazione"), ('/associazione/codice-etico.html', "L'associazione"),
+    ('/associazione/sedi-operative.html', "L'associazione"), ('/associazione/staff-tecnico-scientifico.html', "L'associazione"),
+    ('/associazione/partners-cedim.html', "L'associazione"), ('/associazione/normativa.html', 'Normativa'),
+    ('/associazione/news.html', 'News'), ('/associazione/blog.html', 'Blog'),
 ]
 for f in sorted(glob.glob('content/partials/news-*.html')):
-    PAGINE.append(('/associazione/news-articolo.php?slug=' + os.path.basename(f)[5:-5], 'News'))
+    PAGINE.append(('/associazione/news/' + os.path.basename(f)[5:-5] + '.html', 'News'))
 for f in sorted(glob.glob('content/partials/blog-*.html')):
-    PAGINE.append(('/associazione/blog-articolo.php?slug=' + os.path.basename(f)[5:-5], 'Blog'))
+    PAGINE.append(('/associazione/blog/' + os.path.basename(f)[5:-5] + '.html', 'Blog'))
 
 def pulisci(t):
     return html.unescape(re.sub(r'\s+', ' ', t)).strip()

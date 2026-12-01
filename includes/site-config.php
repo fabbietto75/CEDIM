@@ -52,7 +52,7 @@ if (!defined('CEDIM_ASOR_URL')) {
  * Quando .htaccess riscrive correttamente .html → .php si può tornare a "html".
  */
 if (!defined('CEDIM_PUBLIC_LINK_EXT')) {
-    define('CEDIM_PUBLIC_LINK_EXT', 'php');
+    define('CEDIM_PUBLIC_LINK_EXT', 'html');
 }
 
 /** Suffisso cache-bust (?v=filemtime-BUILD). Incrementa dopo ogni upload su Aruba. */
