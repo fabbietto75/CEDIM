@@ -4,7 +4,7 @@
  */
 :root {
   /* Palette 2026: blu notte + oro, coordinata con il sito ASOR */
-  --cedim-blue: #475966;
+  --cedim-blue: #3b78a5; /* azzurro originale CEDIM (ripristinato dic 2026) */
   --cedim-blue-dark: #1c2b3a;
   --cedim-blue-deep: #111a24;
   --cedim-gold: #d4ad5c;
@@ -17,11 +17,11 @@
   --nav-toggle-ring: #b8862b;
   --nav-toggle-fill: #1c2b3a;
   /* Desktop: in main.css la topbar usa lo stesso sfondo di #t3-header; fallback se non in media query */
-  --topbar-bg: #1c2b3a;
+  --topbar-bg: #4a6d86;
   /* Barra menu / header: grigio legacy; su #t3-header si usa texture + --header-bar-* */
   --header-nav-bg: #3f3f3f;
-  --header-bar-bg: #1c2b3a;
-  --header-bar-bg-mid: rgba(28, 43, 58, 0.90);
+  --header-bar-bg: #4a6d86;
+  --header-bar-bg-mid: rgba(58, 88, 112, 0.88);
   --header-nav-active-line: #b8862b;
   --header-overlay-bg: rgba(0, 0, 0, 0.4);
   --header-inner-topbar-bg: #252525;

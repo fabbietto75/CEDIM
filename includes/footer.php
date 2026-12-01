@@ -44,6 +44,12 @@ $cedimWaHrefF = $cedimWaF !== null ? htmlspecialchars($cedimWaF, ENT_QUOTES, 'UT
         <p>©2010–<?php echo date('Y'); ?> Associazione CEDIM. Tutti i diritti riservati.<br />C.F. e P.IVA 90048000666</p>
         <p>Via Romeo Romei, 27, 00136 Roma RM - ITALY</p>
         <p>Telefono: <a href="<?php echo $cedimTelHrefF; ?>"><?php echo $cedimTelLabelF; ?></a></p>
+        <p class="cedim-footer-linkedin-line">
+          <a class="cedim-footer-linkedin" href="https://www.linkedin.com/in/domenico-martinelli-98b375bb/" target="_blank" rel="noopener" title="Avv. Domenico Martinelli su LinkedIn" aria-label="Profilo LinkedIn dell&#39;Avv. Domenico Martinelli (si apre in una nuova finestra)" data-cedim-cta="linkedin_footer">
+            <svg class="cedim-footer-linkedin__ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            <span>Avv. Domenico Martinelli su LinkedIn</span>
+          </a>
+        </p>
         <p class="fine-print">
           Immagini e video sono reperiti sul Web e appartengono ai rispettivi proprietari. Non sempre è stato possibile risalire alle fonti. Per ogni violazione di crediti o copyright CEDIM è disponibile rimuovere i contenuti. Potete usare il modulo contatti.
         </p>
@@ -75,5 +81,6 @@ $cedimWaHrefF = $cedimWaF !== null ? htmlspecialchars($cedimWaF, ENT_QUOTES, 'UT
   <script>window.CEDIM_BASE = "<?php echo htmlspecialchars(defined('CEDIM_BASE') ? (string) CEDIM_BASE : '', ENT_QUOTES, 'UTF-8'); ?>";</script>
   <script src="<?php echo htmlspecialchars(cedim_asset_versioned('js/main.js'), ENT_QUOTES, 'UTF-8'); ?>"></script>
   <script src="<?php echo htmlspecialchars(cedim_asset_versioned('js/cedim-animations.js'), ENT_QUOTES, 'UTF-8'); ?>"></script>
+<script src="<?php echo htmlspecialchars(cedim_asset_versioned('js/cedim-assistente.js'), ENT_QUOTES, 'UTF-8'); ?>" data-wa="<?php echo htmlspecialchars(defined('CEDIM_WHATSAPP_WA_ME') ? (string) CEDIM_WHATSAPP_WA_ME : '', ENT_QUOTES, 'UTF-8'); ?>" defer></script>
 </body>
 </html>

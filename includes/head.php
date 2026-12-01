@@ -48,6 +48,7 @@ $ogType = $cedimOgType ?? 'website';
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous" />
   <link rel="stylesheet" href="<?php echo htmlspecialchars(cedim_main_stylesheet_href(), ENT_QUOTES, 'UTF-8'); ?>" />
   <link rel="stylesheet" href="<?php echo htmlspecialchars(cedim_asset_versioned('css/cedim-pro-2026.css'), ENT_QUOTES, 'UTF-8'); ?>" />
+  <link rel="stylesheet" href="<?php echo htmlspecialchars(cedim_asset_versioned('css/cedim-home-2026-12.css'), ENT_QUOTES, 'UTF-8'); ?>" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ND1FVKVV96"></script>
   <script>
     window.dataLayer = window.dataLayer || [];

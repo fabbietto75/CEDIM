@@ -16,7 +16,7 @@ $__cedimWaHref = $__cedimWaUrl !== null ? htmlspecialchars($__cedimWaUrl, ENT_QU
             Corte Europea dei Diritti del Malato
           </h1>
           <p class="item-desc cedim-pro-hero-sub">
-            <strong>Associazione privata</strong> per la tutela medica e legale delle vittime di malasanità: errori medici, diagnosi errate, trasfusioni infette. Avvocati, medici legali e psicologi. Primo contatto senza impegno.
+            Associazione per la difesa medica e legale dei diritti del malato e delle vittime di malasanità, negligenza medica, trasfusioni infette, diagnosi errata, e altri danni di malpratica medica. Disponiamo di esperti avvocati, medici, psicologi.
           </p>
           <div class="cedim-pro-hero-ctas">
             <a class="cedim-pro-btn cedim-pro-btn--gold" href="<?php echo htmlspecialchars(cedim_phone_tel_attr(), ENT_QUOTES, 'UTF-8'); ?>" data-cedim-cta="call_hero"><i class="fas fa-phone" aria-hidden="true"></i> Chiama <?php echo htmlspecialchars(cedim_phone_display(), ENT_QUOTES, 'UTF-8'); ?></a>
