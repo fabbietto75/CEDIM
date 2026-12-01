@@ -135,3 +135,15 @@ html:not(#a1):not(#a2):not(#a3) body .cedim-footer-linkedin__ico { display: bloc
 @media (min-width: 992px) and (max-height: 720px) {
   html:not(#a1):not(#a2):not(#a3) body.cedim-page-home .t3-slideshow .hero-logo { width: clamp(60px, calc(60vh - 291px), 140px) !important; }
 }
+
+/* ---------- 6) "Raccontaci il tuo caso": un po' più compatto su desktop ---------- */
+@media (min-width: 992px) {
+  html:not(#a1):not(#a2):not(#a3) body.cedim-page-home #ja-form > .container { padding-top: 30px !important; padding-bottom: 46px !important; }
+  html:not(#a1):not(#a2):not(#a3) body.cedim-page-home #ja-form .ja-contact-form { margin-top: 20px !important; padding: 24px 28px 22px !important; }
+  html:not(#a1):not(#a2):not(#a3) body.cedim-page-home #ja-form .block-title { font-size: 30px !important; margin-bottom: 10px !important; }
+  html:not(#a1):not(#a2):not(#a3) body.cedim-page-home #ja-form .form-info-phone { margin: 0 0 12px !important; }
+  html:not(#a1):not(#a2):not(#a3) body.cedim-page-home #ja-form ul.form-list li { margin-bottom: 8px !important; }
+  html:not(#a1):not(#a2):not(#a3) body.cedim-page-home #ja-form input[type="text"],
+  html:not(#a1):not(#a2):not(#a3) body.cedim-page-home #ja-form input[type="email"] { height: 42px !important; padding-top: 8px !important; padding-bottom: 8px !important; }
+  html:not(#a1):not(#a2):not(#a3) body.cedim-page-home #ja-form textarea { height: 104px !important; min-height: 104px !important; }
+}
