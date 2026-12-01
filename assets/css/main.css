@@ -1,4 +1,4 @@
-@import "variables.css";
+@import "variables.css?v=20261201-azzurro";
 
 *,
 *::before,
@@ -343,7 +343,7 @@ img {
     background-image: linear-gradient(
         180deg,
         var(--header-bar-bg-mid) 0%,
-        rgba(28, 43, 58, 0.92) 100%
+        rgba(45, 72, 94, 0.92) 100%
       ),
       url("../images/foto-di-sfondo-slideshow-home.jpg");
     background-size: cover;
@@ -490,7 +490,7 @@ body.cedim-page-inner #t3-header {
   background-image: linear-gradient(
       180deg,
       var(--header-bar-bg-mid) 0%,
-      rgba(28, 43, 58, 0.92) 100%
+      rgba(45, 72, 94, 0.92) 100%
     ),
     url("../images/foto-di-sfondo-slideshow-home.jpg");
   background-size: cover;
@@ -508,7 +508,7 @@ body.cedim-page-inner .cedim-post-header-phone:has(+ .cedim-masthead) {
     background-image: linear-gradient(
         180deg,
         var(--header-bar-bg-mid) 0%,
-        rgba(28, 43, 58, 0.92) 100%
+        rgba(45, 72, 94, 0.92) 100%
       ),
       url("../images/foto-di-sfondo-slideshow-home.jpg");
     background-size: cover;
@@ -1199,7 +1199,7 @@ body.cedim-page-home .slideshow-top .img-bg::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(71, 89, 102, 0.55);
+  background: rgba(59, 120, 165, 0.55);
   pointer-events: none;
 }
 
@@ -2099,10 +2099,10 @@ body.cedim-page-home .cedim-home-features-block .feature-card .features-image {
   margin: 0;
 }
 
-/* —— Ultime novità (Joomla #94 / Wayback: sfondo #8a959d) —— */
+/* —— Ultime novità (Joomla #94 / Wayback: sfondo #6999bd) —— */
 #novita.acm-features.style-2 {
   padding: 100px 0 70px;
-  background-color: #8a959d;
+  background-color: #6999bd;
 }
 
 #novita .short-title {
@@ -2319,7 +2319,7 @@ body.cedim-page-home .cedim-home-features-block .feature-card .features-image {
 }
 
 .features-tab-grid.cedim-news-hero .btn-primary {
-  border: 2px solid #b8c0c6;
+  border: 2px solid #8fb6d6;
   border-radius: 0;
   font-size: 23px;
   letter-spacing: 0.02em;
@@ -2443,7 +2443,7 @@ body.cedim-page-home .cedim-home-features-block .feature-card .features-image {
 
 #novita .features-item .btn-primary {
   margin-top: 8px;
-  border: 2px solid #b8c0c6;
+  border: 2px solid #8fb6d6;
   border-radius: 0;
   font-family: "Poppins", system-ui, sans-serif;
   font-size: 15px;
