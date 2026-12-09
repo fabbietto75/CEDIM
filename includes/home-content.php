@@ -128,26 +128,34 @@ $__cedimWaHref = $__cedimWaUrl !== null ? htmlspecialchars($__cedimWaUrl, ENT_QU
           </div>
         </div>
         <div id="tab-normativa" class="tab-pane" data-pane="normativa" hidden>
-          <div class="features-tab-grid">
-            <div>
+          <div class="features-tab-grid features-item-wrap">
+            <div class="features-item">
+              <span class="features-icon" aria-hidden="true"><i class="fas fa-balance-scale"></i></span>
+              <div class="features-image visible-mobile-only" aria-hidden="true">
+                <img src="/assets/images/mano-che-scrive-con-bilancia.jpg" alt="" width="821" height="559" loading="lazy" decoding="async" />
+              </div>
               <h3 class="features-title">Notizie su leggi e norme</h3>
               <p>Aggiornamenti sulle ultime norme legali in tema di malasanità e temi annessi</p>
               <a class="btn btn-primary" href="<?php echo htmlspecialchars(cedim_sef_url('associazione/normativa.php'), ENT_QUOTES, 'UTF-8'); ?>">Scopri di più</a>
             </div>
-            <div>
-              <img src="/assets/images/joomlart/sample-12.jpg" alt="Notizie su leggi e norme" />
+            <div class="features-image">
+              <img src="/assets/images/mano-che-scrive-con-bilancia.jpg" alt="Avvocato che esamina un atto, con bilancia e martelletto della giustizia" width="821" height="559" loading="lazy" decoding="async" />
             </div>
           </div>
         </div>
         <div id="tab-blog" class="tab-pane" data-pane="blog" hidden>
-          <div class="features-tab-grid">
-            <div>
+          <div class="features-tab-grid features-item-wrap">
+            <div class="features-item">
+              <span class="features-icon" aria-hidden="true"><i class="fas fa-feather-alt"></i></span>
+              <div class="features-image visible-mobile-only" aria-hidden="true">
+                <img src="/assets/images/mani-intorno-a-logo-CEDIM.jpg" alt="" width="586" height="478" loading="lazy" decoding="async" />
+              </div>
               <h3 class="features-title">I nostri articoli</h3>
               <p>Articoli per orientarsi e informarsi nel mondo della malasanità e i risarcimenti dei danni</p>
               <a class="btn btn-primary" href="<?php echo htmlspecialchars(cedim_sef_url('associazione/blog.php'), ENT_QUOTES, 'UTF-8'); ?>">Scopri di più</a>
             </div>
-            <div>
-              <img src="/assets/images/mani-intorno-a-logo-CEDIM.jpg" alt="I nostri articoli" />
+            <div class="features-image">
+              <img src="/assets/images/mani-intorno-a-logo-CEDIM.jpg" alt="Mani che proteggono il simbolo di CEDIM" width="586" height="478" loading="lazy" decoding="async" />
             </div>
           </div>
         </div>

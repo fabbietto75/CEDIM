@@ -193,3 +193,9 @@ html:not(#a1):not(#a2):not(#a3) body #novita.acm-features.style-2 > .container {
   html:not(#a1):not(#a2):not(#a3) body #novita .features-title { font-size: 24px !important; }
   html:not(#a1):not(#a2):not(#a3) body #novita .features-item p { font-size: 15px !important; }
 }
+/* niente riquadro arancione attorno alla voce cliccata (resta per chi naviga con la tastiera) */
+html:not(#a1):not(#a2):not(#a3) body #novita .nav-tabs > li > a:focus:not(:focus-visible) { outline: none !important; box-shadow: none !important; }
+@media (min-width: 992px) {
+  html:not(#a1):not(#a2):not(#a3) body #novita .block-title { margin-bottom: 14px !important; }
+  html:not(#a1):not(#a2):not(#a3) body #novita .nav-tabs { margin: 0 0 26px !important; }
+}
