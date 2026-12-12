@@ -64,6 +64,17 @@ $headers = [
 ];
 
 $mailSent = @mail($mailTo, $mailSubject, $mailBody, implode("\r\n", $headers));
+
+// Gestionale: salva il contatto con la fonte della visita (non blocca mai l'invio)
+if (is_file(__DIR__ . '/gestionale/lib/hook-contatti.php')) {
+    require_once __DIR__ . '/gestionale/lib/hook-contatti.php';
+    $g = fn($k) => trim(preg_replace('/[\r\n]+/', ' ', (string) ($_POST[$k] ?? '')));
+    g_salva_contatto_dal_sito([
+        'nome' => $safeName, 'telefono' => $g('phone'), 'email' => $safeEmail, 'oggetto' => $safeSubject, 'messaggio' => $text,
+        'fonte' => $g('g_fonte'), 'landing' => $g('g_landing'), 'termine' => $g('g_termine'),
+        'gclid' => preg_replace('/[^A-Za-z0-9_\-]/', '', (string) ($_POST['g_gclid'] ?? '')),
+    ]);
+}
 if (!$mailSent) {
     file_put_contents(
         $dir . '/messaggi-mail-error.txt',

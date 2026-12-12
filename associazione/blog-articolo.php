@@ -90,6 +90,13 @@ $seoBySlug = [
     ],
 ];
 
+// Articoli pubblicati dal gestionale (scritti con Claude e approvati)
+$__gest = is_readable(CEDIM_ROOT . '/content/partials/blog-gestionale.json') ? json_decode((string) file_get_contents(CEDIM_ROOT . '/content/partials/blog-gestionale.json'), true) : null;
+if (is_array($__gest)) {
+    foreach ($__gest as $__k => $__v) {
+        $seoBySlug[$__k] = ['title' => (string) ($__v['title'] ?? $__k), 'description' => (string) ($__v['description'] ?? '')];
+    }
+}
 $seo = $seoBySlug[$slug] ?? null;
 $pageTitle = ($seo['title'] ?? 'Blog') . ' — CEDIM';
 if (is_array($seo) && isset($seo['description'])) {
@@ -122,6 +129,13 @@ $keywordsBySlug = [
     '48-risarcimento-danno-biologico-e-morale' => ['risarcimento danno biologico', 'danno biologico', 'risarcimento del danno'],
     '49-risarcimento-danni-ospedale-responsabilita' => ['risarcimento danni', 'errore medico', 'risarcimento danni per negligenza medica'],
 ];
+if (is_array($__gest)) {
+    foreach ($__gest as $__k => $__v) {
+        if (!empty($__v['keywords'])) {
+            $keywordsBySlug[$__k] = (array) $__v['keywords'];
+        }
+    }
+}
 $matches = [];
 if (preg_match('/<img[^>]+src="([^"]+)"/i', $content, $matches)) {
     $imgPath = ltrim($matches[1], '/');

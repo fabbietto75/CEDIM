@@ -21,6 +21,11 @@ if (is_file($requestedFile)) {
     return false;
 }
 
+// Gestionale: file PHP serviti così come sono
+if (str_starts_with($path, '/gestionale/') || $path === '/gestionale') {
+    return false;
+}
+
 if ($path === '/' || $path === '/index.html') {
     require __DIR__ . '/index.php';
     return true;

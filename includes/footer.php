@@ -82,5 +82,6 @@ $cedimWaHrefF = $cedimWaF !== null ? htmlspecialchars($cedimWaF, ENT_QUOTES, 'UT
   <script src="<?php echo htmlspecialchars(cedim_asset_versioned('js/main.js'), ENT_QUOTES, 'UTF-8'); ?>"></script>
   <script src="<?php echo htmlspecialchars(cedim_asset_versioned('js/cedim-animations.js'), ENT_QUOTES, 'UTF-8'); ?>"></script>
 <script src="<?php echo htmlspecialchars(cedim_asset_versioned('js/cedim-assistente.js'), ENT_QUOTES, 'UTF-8'); ?>" data-wa="<?php echo htmlspecialchars(defined('CEDIM_WHATSAPP_WA_ME') ? (string) CEDIM_WHATSAPP_WA_ME : '', ENT_QUOTES, 'UTF-8'); ?>" defer></script>
+<script src="<?php echo htmlspecialchars(cedim_asset_versioned('js/cedim-misura.js'), ENT_QUOTES, 'UTF-8'); ?>" defer></script>
 </body>
 </html>
