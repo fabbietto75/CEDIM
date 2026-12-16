@@ -207,3 +207,8 @@ html:not(#a1):not(#a2):not(#a3) body #novita .nav-tabs > li > a:focus:not(:focus
 .cedim-wa{position:fixed;right:18px;bottom:128px;z-index:9990;display:flex;align-items:center;gap:8px;padding:12px 18px 12px 14px;border-radius:40px;background:#25d366;color:#fff!important;font:600 15px/1 "Poppins",Arial,sans-serif;text-decoration:none!important;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:transform .15s}
 .cedim-wa:hover{transform:translateY(-2px)}
 @media (max-width:991px){.cedim-wa{display:none}}
+
+/* ---------- 8) Foto delle schede alzate leggermente verso le scritte (dicembre 2026, come ASOR) ---------- */
+@media (min-width: 992px) {
+  html:not(#a1):not(#a2):not(#a3) body.cedim-page-home #cedim-home-cards-module { padding-top: clamp(4px, 0.8vh, 30px) !important; }
+}

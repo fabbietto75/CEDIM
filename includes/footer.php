@@ -59,12 +59,12 @@ $cedimWaHrefF = $cedimWaF !== null ? htmlspecialchars($cedimWaF, ENT_QUOTES, 'UT
 
   <div id="redim-cookiehint-bottom">
     <div id="redim-cookiehint">
-      <div class="cookiecontent">Questo sito utilizza cookie, anche di terze parti ed analitici, per fornirti un servizio migliore</div>
+      <div class="cookiecontent"><strong>Privacy e cookie.</strong> Usiamo cookie tecnici, necessari al sito, e, solo se accetti, cookie statistici di Google Analytics. Puoi cambiare idea in qualsiasi momento.</div>
       <div class="cookiebuttons">
-        <a id="cookiehintsubmit" class="btn" href="#">Ok</a>
-        <a id="cookiehintsubmitno" class="btn" href="#">Rifiuta</a>
+        <a id="cookiehintsubmit" class="btn" href="#" role="button">Accetta</a>
+        <a id="cookiehintsubmitno" class="btn" href="#" role="button">Rifiuta</a>
         <div id="cookiehintinfo">
-          <a href="<?php echo htmlspecialchars(cedim_sef_url('contattaci/privacy-cookies.php'), ENT_QUOTES, 'UTF-8'); ?>">Maggiori informazioni</a>
+          <a href="<?php echo htmlspecialchars(cedim_sef_url('contattaci/privacy-cookies.php'), ENT_QUOTES, 'UTF-8'); ?>">Informativa privacy e cookie</a>
         </div>
       </div>
     </div>

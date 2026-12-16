@@ -155,7 +155,7 @@
     }
   }
 
-  var COOKIE_TTL_MS = 24 * 60 * 60 * 1000;
+  var COOKIE_TTL_MS = 182 * 24 * 60 * 60 * 1000; /* 6 mesi (Linee guida cookie del Garante) */
   var COOKIE_KEY = "cedim_cookie_choice_v1";
 
   function hideCookie() {
@@ -186,6 +186,18 @@
     }
   }
 
+  function aggiornaConsensoGoogle(si) {
+    if (typeof window.gtag !== "function") return;
+    var v = si ? "granted" : "denied";
+    window.gtag("consent", "update", { ad_storage: v, analytics_storage: v, ad_user_data: v, ad_personalization: "denied" });
+  }
+
+  /* riapre il banner (pulsante "Rivedi le tue scelte sui cookie" nella pagina privacy) */
+  window.cedimRivediCookie = function () {
+    var el = document.getElementById("redim-cookiehint-bottom");
+    if (el) { el.style.display = ""; el.style.removeProperty("display"); }
+  };
+
   if (cookieChoiceIsFresh()) {
     hideCookie();
   }
@@ -195,6 +207,7 @@
     cOk.addEventListener("click", function (e) {
       e.preventDefault();
       persistCookieChoice("accepted");
+      aggiornaConsensoGoogle(true);
       hideCookie();
     });
   }
@@ -202,6 +215,7 @@
     cNo.addEventListener("click", function (e) {
       e.preventDefault();
       persistCookieChoice("rejected");
+      aggiornaConsensoGoogle(false);
       hideCookie();
     });
   }

@@ -53,6 +53,18 @@ $ogType = $cedimOgType ?? 'website';
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    /* GDPR: modalità di consenso di Google. Nessun cookie di Google finché il visitatore non clicca "Accetta". */
+    (function () {
+      var ok = false;
+      try {
+        var raw = window.localStorage.getItem('cedim_cookie_choice_v1');
+        var c = raw ? JSON.parse(raw) : null;
+        ok = !!(c && c.choice === 'accepted' && typeof c.ts === 'number' && Date.now() - c.ts < 182 * 24 * 3600 * 1000);
+      } catch (e) {}
+      var v = ok ? 'granted' : 'denied';
+      gtag('consent', 'default', { ad_storage: v, analytics_storage: v, ad_user_data: v, ad_personalization: 'denied', functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500 });
+      gtag('set', 'ads_data_redaction', true);
+    })();
     gtag('js', new Date());
     gtag('config', 'G-ND1FVKVV96');
   </script>
