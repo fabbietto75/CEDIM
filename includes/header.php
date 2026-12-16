@@ -109,7 +109,6 @@ $nav = $activeNav ?? '';
                 <a href="<?php echo htmlspecialchars(cedim_sef_url('contatti-legacy/contatti.php'), ENT_QUOTES, 'UTF-8'); ?>">Contattaci <em class="caret"></em></a>
                 <ul class="nav-child">
                   <li><a href="<?php echo htmlspecialchars(cedim_sef_url('contatti-legacy/contatti.php'), ENT_QUOTES, 'UTF-8'); ?>">Contatti e Messaggi</a></li>
-                  <li><a href="<?php echo htmlspecialchars(cedim_sef_url('contattaci/privacy-cookies.php'), ENT_QUOTES, 'UTF-8'); ?>">Privacy &amp; Cookies</a></li>
                 </ul>
               </li>
             </ul>

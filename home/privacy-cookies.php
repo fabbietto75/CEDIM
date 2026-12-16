@@ -1,9 +1,5 @@
 <?php
 declare(strict_types=1);
-
 require __DIR__ . '/../includes/bootstrap.php';
-
-$pageTitle = 'Privacy — CEDIM';
-$activeNav = 'privacy';
-$content = cedim_load_partial('content/partials/privacy-home.html');
-require CEDIM_ROOT . '/includes/layout-inner.php';
+header('Location: ' . cedim_sef_url('contattaci/privacy-cookies.php'), true, 301);
+exit;

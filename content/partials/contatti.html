@@ -24,7 +24,7 @@
 <h2>Contattaci per richiedere informazioni</h2>
 <div class="popin">
 <div class="row">
-<div class="col-md-6"><address><strong>ASSOCIAZIONE CEDIM</strong><br /> <br /> Via Trieste, 4<br /> Carsoli (AQ) 67061</address><br /> <span style="font-size: 16px;"><abbr title="Telefono">TEL:</abbr> <a href="tel:+390686872978">06 8687 2978</a><br /> <abbr title="Fax">FAX:</abbr> 0863.995148<br /> email: <span id="cloakd0789bf36a5391a7e03821744d0d0fb2">Questo indirizzo email è protetto dagli spambots. È necessario abilitare JavaScript per vederlo.</span><script type="9b0b9ef77626247f2d567fb6-text/javascript">
+<div class="col-md-6"><address><strong>ASSOCIAZIONE CEDIM</strong><br /> <br /> <strong>Sede operativa:</strong> Via Romeo Romei 27<br /> 00136 Roma (RM)<br /> <br /> <strong>Sede legale:</strong> Via Trieste, 4<br /> Carsoli (AQ) 67061</address><br /> <span style="font-size: 16px;"><abbr title="Telefono">TEL:</abbr> <a href="tel:+390686872978">06 8687 2978</a><br /> <abbr title="Fax">FAX:</abbr> 0863.995148<br /> email: <span id="cloakd0789bf36a5391a7e03821744d0d0fb2">Questo indirizzo email è protetto dagli spambots. È necessario abilitare JavaScript per vederlo.</span><script type="9b0b9ef77626247f2d567fb6-text/javascript">
 				document.getElementById('cloakd0789bf36a5391a7e03821744d0d0fb2').innerHTML = '';
 				var prefix = '&#109;a' + 'i&#108;' + '&#116;o';
 				var path = 'hr' + 'ef' + '=';
@@ -42,7 +42,31 @@
 </div>
 </div>
 <div class="clearfix"> </div>
-<p class="text-info">Se hai delle domande da fare o vuoi richiedere informazioni sui nostri servizi, puoi farlo compilando il modulo sottostante:</p> 	</section>
+<p class="text-info">Se hai delle domande da fare o vuoi richiedere informazioni sui nostri servizi, puoi farlo compilando il modulo sottostante:</p>
+<div class="cedim-contatti-form" id="modulo">
+<style>
+  .cedim-contatti-form form{background:#f6f4ef;border:1px solid #e3ded3;border-top:3px solid #b8862b;border-radius:6px;padding:22px 24px;margin:10px 0 24px}
+  .cedim-contatti-form .cf-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .cedim-contatti-form input[type=text],.cedim-contatti-form input[type=email],.cedim-contatti-form textarea{width:100%;box-sizing:border-box;border:1px solid #cfc8b8;border-radius:6px;padding:12px 14px;font:inherit;font-size:15px;background:#fff;margin:0 0 12px}
+  .cedim-contatti-form textarea{min-height:130px;resize:vertical}
+  .cedim-contatti-form label{display:block;font-size:14px;color:#5c6670;margin:0 0 14px;text-align:left}
+  .cedim-contatti-form button{background:#b8862b;color:#fff;border:0;border-radius:6px;padding:13px 30px;font-weight:600;font-size:15px;letter-spacing:.04em;cursor:pointer}
+  .cedim-contatti-form button:hover{background:#96691c}
+  .cedim-contatti-form .cf-nota{font-size:13px;color:#5c6670;margin:10px 0 0}
+  @media (max-width:640px){.cedim-contatti-form .cf-row{grid-template-columns:1fr;gap:0}}
+</style>
+<form action="/contact-handler.php" method="post">
+  <div class="cf-row">
+    <input type="text" name="name" placeholder="Il tuo nome" aria-label="Il tuo nome" required autocomplete="name" />
+    <input type="email" name="email" placeholder="La tua email" aria-label="La tua email" required autocomplete="email" />
+  </div>
+  <input type="text" name="subject" placeholder="Oggetto" value="Messaggio dal sito CEDIM (pagina Contatti)" aria-label="Oggetto" />
+  <textarea name="text" placeholder="Descrivi in breve il problema o la richiesta (non servono dati clinici dettagliati)" aria-label="Messaggio" required></textarea>
+  <label><input type="checkbox" name="term_condition" value="1" required /> Ho letto l&rsquo;<a href="/contattaci/privacy-cookies.html">informativa privacy</a> e acconsento a essere ricontattato</label>
+  <button type="submit">INVIA</button>
+  <p class="cf-nota">Rispondiamo nei giorni lavorativi. Per un contatto immediato chiama lo 06 8687 2978.</p>
+</form>
+</div> 	</section>
 
   <!-- footer -->
     <!-- //footer -->
