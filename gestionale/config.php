@@ -18,6 +18,7 @@ return [
     'wa_pulsante' => '1',
     'wa_messaggio' => 'Buongiorno, vorrei parlare con CEDIM di un possibile caso di malasanità.',
     'budget_ads'  => '300',
+    'privacy_url' => '/contattaci/privacy-cookies.html',  // informativa privacy del sito
 
     // Chi è, per Claude (annunci e articoli)
     'profilo' => 'CEDIM, associazione che tutela le vittime di malasanità (errori medici, errata diagnosi, errori chirurgici e da parto, infezioni ospedaliere, trasfusioni, decessi in ospedale), '
