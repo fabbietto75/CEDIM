@@ -199,3 +199,8 @@ html:not(#a1):not(#a2):not(#a3) body #novita .nav-tabs > li > a:focus:not(:focus
   html:not(#a1):not(#a2):not(#a3) body #novita .block-title { margin-bottom: 14px !important; }
   html:not(#a1):not(#a2):not(#a3) body #novita .nav-tabs { margin: 0 0 26px !important; }
 }
+
+/* ---------- 8) Foto delle schede alzate leggermente verso le scritte (dicembre 2026, come ASOR) ---------- */
+@media (min-width: 992px) {
+  html:not(#a1):not(#a2):not(#a3) body.cedim-page-home #cedim-home-cards-module { padding-top: clamp(4px, 0.8vh, 30px) !important; }
+}

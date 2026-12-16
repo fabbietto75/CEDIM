@@ -20,13 +20,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous" />
-  <link rel="stylesheet" href="/CEDIM/assets/css/main.css?v=20261201-azzurro" />
-  <link rel="stylesheet" href="/CEDIM/assets/css/cedim-pro-2026.css?v=20261201-azzurro" />
-  <link rel="stylesheet" href="/CEDIM/assets/css/cedim-home-2026-12.css?v=20261209-2" />
+  <link rel="stylesheet" href="/CEDIM/assets/css/main.css?v=1796156029-20261130pro" />
+  <link rel="stylesheet" href="/CEDIM/assets/css/cedim-pro-2026.css?v=1796156003-20261130pro" />
+  <link rel="stylesheet" href="/CEDIM/assets/css/cedim-home-2026-12.css?v=1797454219-20261130pro" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ND1FVKVV96"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    /* GDPR: modalità di consenso di Google. Nessun cookie di Google finché il visitatore non clicca "Accetta". */
+    (function () {
+      var ok = false;
+      try {
+        var raw = window.localStorage.getItem('cedim_cookie_choice_v1');
+        var c = raw ? JSON.parse(raw) : null;
+        ok = !!(c && c.choice === 'accepted' && typeof c.ts === 'number' && Date.now() - c.ts < 182 * 24 * 3600 * 1000);
+      } catch (e) {}
+      var v = ok ? 'granted' : 'denied';
+      gtag('consent', 'default', { ad_storage: v, analytics_storage: v, ad_user_data: v, ad_personalization: 'denied', functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500 });
+      gtag('set', 'ads_data_redaction', true);
+    })();
     gtag('js', new Date());
     gtag('config', 'G-ND1FVKVV96');
   </script>
@@ -139,7 +151,6 @@
                 <a href="/CEDIM/contattaci.html">Contattaci <em class="caret"></em></a>
                 <ul class="nav-child">
                   <li><a href="/CEDIM/contattaci.html">Contatti e Messaggi</a></li>
-                  <li><a href="/CEDIM/contattaci/privacy-cookies.html">Privacy &amp; Cookies</a></li>
                 </ul>
               </li>
             </ul>
@@ -269,12 +280,12 @@
 
   <div id="redim-cookiehint-bottom">
     <div id="redim-cookiehint">
-      <div class="cookiecontent">Questo sito utilizza cookie, anche di terze parti ed analitici, per fornirti un servizio migliore</div>
+      <div class="cookiecontent"><strong>Privacy e cookie.</strong> Usiamo cookie tecnici, necessari al sito, e, solo se accetti, cookie statistici di Google Analytics. Puoi cambiare idea in qualsiasi momento.</div>
       <div class="cookiebuttons">
-        <a id="cookiehintsubmit" class="btn" href="#">Ok</a>
-        <a id="cookiehintsubmitno" class="btn" href="#">Rifiuta</a>
+        <a id="cookiehintsubmit" class="btn" href="#" role="button">Accetta</a>
+        <a id="cookiehintsubmitno" class="btn" href="#" role="button">Rifiuta</a>
         <div id="cookiehintinfo">
-          <a href="/CEDIM/contattaci/privacy-cookies.html">Maggiori informazioni</a>
+          <a href="/CEDIM/contattaci/privacy-cookies.html">Informativa privacy e cookie</a>
         </div>
       </div>
     </div>
@@ -288,7 +299,7 @@
     <a class="cedim-pro-actionbar__btn cedim-pro-actionbar__btn--call" href="tel:+390686872978" data-cedim-cta="call_bar"><i class="fas fa-phone" aria-hidden="true"></i><span>Chiama</span></a>
     <a class="cedim-pro-actionbar__btn cedim-pro-actionbar__btn--form" href="/CEDIM/contattaci.html" data-cedim-cta="form_bar"><i class="far fa-envelope" aria-hidden="true"></i><span>Scrivici</span></a>
   </nav>
-  <div class="cedim-pro-sticky" aria-hidden="true" data-logo="/CEDIM/assets/images/logo-CEDIM-solo-simbolo-200px.png" data-tel="tel:+390686872978" data-disp="06 8687 2978" data-home="/CEDIM/"></div>
+  <div class="cedim-pro-sticky" aria-hidden="true" data-logo="/assets/images/logo-CEDIM-solo-simbolo-200px.png" data-tel="tel:+390686872978" data-disp="06 8687 2978" data-home="/"></div>
   <script>
   (function () {
     // 1) Misura i clic su telefono, WhatsApp e modulo (GA4: evento "cta_click")
@@ -346,9 +357,9 @@
     update();
   })();
   </script>
-  <script>window.CEDIM_BASE = "/CEDIM";</script>
-  <script src="/CEDIM/assets/js/main.js?v=1796046478-20261130pro"></script>
-  <script src="/CEDIM/assets/js/cedim-animations.js?v=1796046478-20261130pro"></script>
-<script src="/CEDIM/assets/js/cedim-assistente.js?v=20261201-1" data-wa="" defer></script>
+  <script>window.CEDIM_BASE = "";</script>
+  <script src="/CEDIM/assets/js/main.js?v=1797454213-20261130pro"></script>
+  <script src="/CEDIM/assets/js/cedim-animations.js?v=1796047638-20261130pro"></script>
+<script src="/CEDIM/assets/js/cedim-assistente.js?v=1796157871-20261130pro" data-wa="" defer></script>
 </body>
 </html>
